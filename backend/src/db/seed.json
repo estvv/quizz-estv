@@ -45160,6 +45160,479 @@
         ],
         "correct": 0,
         "explanation": "Left outer join : Student est à gauche."
+      },
+      {
+        "type": "matching",
+        "prompt": "Match each set operator with its SQL keyword.",
+        "pairs": [
+          [
+            "∪ Union",
+            "UNION"
+          ],
+          [
+            "∩ Intersection",
+            "INTERSECT"
+          ],
+          [
+            "− Set difference",
+            "EXCEPT / MINUS"
+          ]
+        ],
+        "explanation": "Les trois set operators de la section 3.6."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Two relations are union compatible when:",
+        "choices": [
+          "They share a primary key",
+          "They have the same column names",
+          "They have the same number of columns and corresponding columns have the same data type",
+          "They have the same number of rows"
+        ],
+        "correct": 2,
+        "explanation": "Les noms peuvent différer ; seuls le nombre de colonnes et les types comptent."
+      },
+      {
+        "type": "mcq",
+        "prompt": "A(First_name char, Last_name char, Date_of_Birth date) and B(FName char, LName char, PhoneNumber number). Are they union compatible?",
+        "choices": [
+          "Yes: char is compatible with everything",
+          "Yes: both have 3 attributes",
+          "No: the attribute names are different",
+          "No: the third attributes have different data types"
+        ],
+        "correct": 3,
+        "explanation": "date ≠ number pour la 3e colonne."
+      },
+      {
+        "type": "mcq",
+        "prompt": "A(First_name char, Last_name char, Date_of_Birth date) and B(FName char, LName char, DOB date). Are they union compatible?",
+        "choices": [
+          "Only for intersection",
+          "No: DOB is not Date_of_Birth",
+          "No: the names differ",
+          "Yes: same number of attributes with the same data types"
+        ],
+        "correct": 3,
+        "explanation": "Les noms différents ne gênent pas."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Person(PersonID, Name, Address, Hobby) and Professor(ProfessorID, Name, OfficeAddress, Salary) are not compatible. How do you make them compatible?",
+        "choices": [
+          "σ Hobby = Salary",
+          "It is impossible",
+          "∏ Name, Address (Person) and ∏ Name, OfficeAddress (Professor)",
+          "Rename Professor to Person"
+        ],
+        "correct": 2,
+        "explanation": "Projeter des colonnes de même type des deux côtés."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Customer = {Raju, Suresh, Meet}, Employee = {Meet, Suresh, Manoj}. What is (Customer) ∪ (Employee)?",
+        "choices": [
+          "Meet, Suresh",
+          "Raju, Suresh, Meet, Meet, Suresh, Manoj",
+          "Raju",
+          "Manoj, Meet, Raju, Suresh"
+        ],
+        "correct": 3,
+        "explanation": "L'union supprime les doublons."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Same tables. What is (Customer) ∩ (Employee)?",
+        "choices": [
+          "Meet, Suresh",
+          "Raju",
+          "Raju, Manoj",
+          "Manoj"
+        ],
+        "correct": 0,
+        "explanation": "Les noms présents des deux côtés."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Same tables. What is (Customer) − (Employee)?",
+        "choices": [
+          "Raju, Manoj",
+          "Raju",
+          "Manoj",
+          "Meet, Suresh"
+        ],
+        "correct": 1,
+        "explanation": "Dans Customer mais pas dans Employee."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which set operator gives a DIFFERENT result when the two relations are swapped?",
+        "choices": [
+          "Union ∪",
+          "Set difference −",
+          "Intersection ∩",
+          "None of them"
+        ],
+        "correct": 1,
+        "explanation": "∪ et ∩ sont commutatifs ; Customer − Employee = Raju mais Employee − Customer = Manoj."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Customer(ID, Name, Balance), Employee(ID, Name, Dept, Salary). 'Display Name of person who are employee but not customer' is:",
+        "choices": [
+          "∏ Name (Employee) ∩ ∏ Name (Customer)",
+          "∏ Name (Customer) − ∏ Name (Employee)",
+          "∏ Name (Employee) − ∏ Name (Customer)",
+          "Employee − Customer"
+        ],
+        "correct": 2,
+        "explanation": "Employee − Customer, après projection sur Name (sinon pas compatibles)."
+      },
+      {
+        "type": "type_answer",
+        "prompt": "Customer = {(1, Raju, 10000), (2, Suresh, 20000)}, Employee = {(2, Suresh, CE, 8000), (3, Manoj, ME, 9000)}. How many tuples does ∏ ID, Name, Balance (Customer) ∪ ∏ ID, Name, Salary (Employee) return?",
+        "accept": [
+          "4"
+        ],
+        "placeholder": "a number",
+        "explanation": "(2, Suresh, 20000) ≠ (2, Suresh, 8000) : aucun doublon, 2 + 2 = 4."
+      },
+      {
+        "type": "type_answer",
+        "prompt": "Same tables. How many tuples does ∏ ID, Name (Customer) ∪ ∏ ID, Name (Employee) return?",
+        "accept": [
+          "3"
+        ],
+        "placeholder": "a number",
+        "explanation": "(2, Suresh) n'apparaît qu'une fois : Raju, Suresh, Manoj."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Same tables. What does ∏ ID, Name, Balance (Customer) ∩ ∏ ID, Name, Salary (Employee) return?",
+        "choices": [
+          "An empty relation",
+          "(2, Suresh)",
+          "(2, Suresh, 20000)",
+          "(2, Suresh, 8000)"
+        ],
+        "correct": 0,
+        "explanation": "Aucun tuple identique sur les 3 colonnes (20000 ≠ 8000)."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What is the condition to perform R1 ÷ R2?",
+        "choices": [
+          "R1 and R2 are union compatible",
+          "R1 and R2 have no common attribute",
+          "R2 has more rows than R1",
+          "The attributes of R2 are a proper subset of the attributes of R1"
+        ],
+        "correct": 3,
+        "explanation": "Résultat : attributs de R1 − attributs de R2."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Student(Name, Subject) ÷ Subject(Subject). Which attributes does the result have?",
+        "choices": [
+          "Name, Subject",
+          "Name",
+          "None",
+          "Subject"
+        ],
+        "correct": 1,
+        "explanation": "{Name, Subject} − {Subject} = {Name}."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which English word in a question signals a DIVISION?",
+        "choices": [
+          "all (e.g. 'in all technologies')",
+          "between",
+          "not",
+          "either"
+        ],
+        "correct": 0,
+        "explanation": "La division répond à « associé à TOUS les tuples »."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Student: Raj{DBMS, DS}, Meet{DS, DF}, Rohit{DBMS, DS, DF}, Suresh{DBMS, DF, DS}. Subject = {DBMS, DS, DF}. What is Student ÷ Subject?",
+        "choices": [
+          "Rohit",
+          "All four",
+          "Raj, Meet",
+          "Rohit, Suresh"
+        ],
+        "correct": 3,
+        "explanation": "Seuls Rohit et Suresh ont les trois matières."
+      },
+      {
+        "type": "mcq",
+        "prompt": "A(Sno, PNo): S1{P1,P2,P3,P4}, S2{P1,P2}, S3{P2}, S4{P2,P4}, S5{P4}. B2 = {P2, P4}. What is A ÷ B2?",
+        "choices": [
+          "S1, S4",
+          "S4, S5",
+          "S1",
+          "S1, S2, S3, S4"
+        ],
+        "correct": 0,
+        "explanation": "Il faut P2 ET P4."
+      },
+      {
+        "type": "type_answer",
+        "prompt": "Same A. B3 = {P1, P2, P4}. Which Sno does A ÷ B3 return?",
+        "accept": [
+          "S1"
+        ],
+        "placeholder": "e.g. S2",
+        "explanation": "Seul S1 possède P1, P2 et P4."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Same A. B4 = {P2, P5}. What is A ÷ B4?",
+        "choices": [
+          "S5",
+          "S1",
+          "An empty relation",
+          "S1, S2, S3, S4"
+        ],
+        "correct": 2,
+        "explanation": "Personne n'a P5."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Student(RNo, Name, Technology), Project(TID, Technology). 'List the name of students doing a project in all technologies' is:",
+        "choices": [
+          "∏ Name, Technology (Student) ÷ ∏ Technology (Project)",
+          "∏ Name (Student ⋈ Project)",
+          "Student ÷ Project",
+          "∏ Name, Technology (Student) ∩ ∏ Technology (Project)"
+        ],
+        "correct": 0,
+        "explanation": "On projette d'abord, sinon RNo et TID gênent."
+      },
+      {
+        "type": "matching",
+        "prompt": "Match each rename form with its effect.",
+        "pairs": [
+          [
+            "ρ x (E)",
+            "renames the relation E to x"
+          ],
+          [
+            "ρ A1, …, An (E)",
+            "renames the attributes of E"
+          ],
+          [
+            "ρ x(A1, …, An) (E)",
+            "renames the relation and its attributes"
+          ],
+          [
+            "ρ StudentName / Name (Student)",
+            "renames only the attribute Name"
+          ]
+        ],
+        "explanation": "La relation d'origine n'est jamais modifiée."
+      },
+      {
+        "type": "mcq",
+        "prompt": "After ρ Person (Student), what happens to the relation Student?",
+        "choices": [
+          "It is unchanged: only the output relation is named Person",
+          "It is deleted",
+          "It is renamed Person permanently",
+          "Its attributes are renamed"
+        ],
+        "correct": 0,
+        "explanation": "Le rename ne change pas la relation d'origine."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Why is ρ needed to find the maximum CPI without an aggregate function?",
+        "choices": [
+          "Because CPI is a reserved word",
+          "The Student table must be compared with itself, so two copies A and B are needed",
+          "Because ρ computes the maximum",
+          "Because ρ sorts the table"
+        ],
+        "correct": 1,
+        "explanation": "ρA(Student) × ρB(Student) distingue A.CPI et B.CPI."
+      },
+      {
+        "type": "order_steps",
+        "prompt": "Order the steps to find the maximum CPI from Student.",
+        "steps": [
+          "ρA (Student) × ρB (Student)",
+          "σ A.CPI < B.CPI (…)",
+          "∏ A.CPI (…): the CPIs that are not the maximum",
+          "∏ CPI (Student) − (previous result)"
+        ],
+        "explanation": "{8, 9, 7} − {8, 7} = {9}."
+      },
+      {
+        "type": "mcq",
+        "prompt": "CPI values are 8, 9, 7. What does ∏ A.CPI (σ A.CPI < B.CPI (ρA (Student) × ρB (Student))) return?",
+        "choices": [
+          "9",
+          "8, 9, 7",
+          "8, 7",
+          "7"
+        ],
+        "correct": 2,
+        "explanation": "Les CPI plus petits qu'au moins un autre (pas le max)."
+      },
+      {
+        "type": "mcq",
+        "prompt": "How do you change the max-CPI expression to find the MINIMUM CPI?",
+        "choices": [
+          "Use ∩ instead of −",
+          "Use ρ only once",
+          "Swap the two sides of −",
+          "Use σ A.CPI > B.CPI instead of A.CPI < B.CPI"
+        ],
+        "correct": 3,
+        "explanation": "On retire les CPI plus grands qu'un autre ; il reste le min."
+      },
+      {
+        "type": "matching",
+        "prompt": "Match each aggregate function with what it returns.",
+        "pairs": [
+          [
+            "sum",
+            "the total of the values"
+          ],
+          [
+            "max",
+            "the largest value"
+          ],
+          [
+            "min",
+            "the smallest value"
+          ],
+          [
+            "avg",
+            "the average"
+          ],
+          [
+            "count",
+            "the number of values"
+          ]
+        ],
+        "explanation": "Plusieurs valeurs en entrée, une seule en sortie."
+      },
+      {
+        "type": "type_answer",
+        "prompt": "Student CPIs: 9, 8, 7, 8, 8, 7, 9, 8, 9. What does 𝒢 sum(CPI) (Student) return?",
+        "accept": [
+          "73"
+        ],
+        "placeholder": "a number",
+        "explanation": "9+8+7+8+8+7+9+8+9 = 73."
+      },
+      {
+        "type": "type_answer",
+        "prompt": "Same table. What does 𝒢 count(Rno) (Student) return?",
+        "accept": [
+          "9"
+        ],
+        "placeholder": "a number",
+        "explanation": "9 étudiants."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Same table. What does 𝒢 avg(CPI) (Student) return?",
+        "choices": [
+          "9",
+          "8",
+          "73",
+          "8.11"
+        ],
+        "correct": 3,
+        "explanation": "73 / 9 ≈ 8.11."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which expression finds the maximum and minimum CPI?",
+        "choices": [
+          "∏ max(CPI), min(CPI) (Student)",
+          "𝒢 max(CPI), min(CPI) (Student)",
+          "ρ max, min (Student)",
+          "σ max(CPI) (Student)"
+        ],
+        "correct": 1,
+        "explanation": "Notation 𝒢 fonction(colonne), … (Relation)."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Employee(person-name, street, city), Works(person-name, company-name, salary). 'Find the names and cities of residence of all employees who work for Infosys' is:",
+        "choices": [
+          "∏ person-name, city (σ company-name='Infosys' (Employee ⋈ Works))",
+          "∏ person-name (σ city='Infosys' (Employee))",
+          "σ company-name='Infosys' (∏ person-name, city (Employee))",
+          "∏ person-name, city (σ company-name='Infosys' (Works))"
+        ],
+        "correct": 0,
+        "explanation": "city est dans Employee, company-name dans Works : il faut la jointure."
+      },
+      {
+        "type": "mcq",
+        "prompt": "'Find the names of all employees working in TCS who earn more than 25000 and less than 40000' is:",
+        "choices": [
+          "∏ person-name (σ company-name='TCS' ∨ salary>25000 ∨ salary<40000 (Works))",
+          "σ company-name='TCS' (∏ person-name (Works))",
+          "∏ person-name (σ salary>25000 (Works)) − ∏ person-name (σ salary<40000 (Works))",
+          "∏ person-name (σ company-name='TCS' ∧ salary>25000 ∧ salary<40000 (Works))"
+        ],
+        "correct": 3,
+        "explanation": "Toutes les conditions avec ∧, sur Works seulement."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Employee(person-name, street, city), Works(person-name, company-name, salary), Company(company-name, city). Why does ∏ person-name (Employee ⋈ Works ⋈ Company) give the employees living in the same city as their company?",
+        "choices": [
+          "Because Company is joined last",
+          "Because ∏ removes the other cities",
+          "It does not: it gives all employees",
+          "The natural join also equates the two attributes named city"
+        ],
+        "correct": 3,
+        "explanation": "Attributs homonymes = égalisés par la natural join."
+      },
+      {
+        "type": "mcq",
+        "prompt": "For 'employees living in Rajkot and working in Ahmedabad', what must be done before joining Company?",
+        "choices": [
+          "Use a union",
+          "Use a division",
+          "Rename Company's city attribute with ρ so the natural join does not equate the two cities",
+          "Nothing special"
+        ],
+        "correct": 2,
+        "explanation": "Sinon la jointure impose city = city et σ Rajkot ∧ Ahmedabad donne vide."
+      },
+      {
+        "type": "mcq",
+        "prompt": "'Find out the total number of employees' is:",
+        "choices": [
+          "σ count (Employee)",
+          "𝒢 sum(person-name) (Employee)",
+          "𝒢 count(person-name) (Employee)",
+          "∏ count (Employee)"
+        ],
+        "correct": 2,
+        "explanation": "count compte les valeurs."
+      },
+      {
+        "type": "mcq",
+        "prompt": "The slide's Minus exercise writes ∏ ID, Name, Balance (Employee) − ∏ ID, Name, Salary (Customer). What is wrong?",
+        "choices": [
+          "The relations must be swapped for ∪ only",
+          "Employee has no Balance and Customer has no Salary: the expression is invalid",
+          "Nothing, it returns Manoj",
+          "− cannot use three columns"
+        ],
+        "correct": 1,
+        "explanation": "Version correcte : ∏ ID, Name, Salary (Employee) − ∏ ID, Name, Balance (Customer)."
       }
     ],
     "flashcards": [
@@ -45198,9 +45671,33 @@
       {
         "front": "Schéma des exercices W10",
         "back": "Student(Rno, Sname, Address, City, Mobile), Department(Did, Dname), Academic(Rno, Did, SPI, CPI, Backlog), Guide(Rno, PName, Fid), Faculty(Fid, Fname, Subject, Did, Salary)."
+      },
+      {
+        "front": "Union compatible",
+        "back": "Même nombre de colonnes + mêmes types colonne par colonne (noms libres). Sinon : projeter d'abord."
+      },
+      {
+        "front": "∪ ∩ −",
+        "back": "∪ = R1 ou R2 sans doublon (UNION) ; ∩ = communs (INTERSECT) ; − = R1 mais pas R2 (EXCEPT). ∪ et ∩ commutatifs, − non."
+      },
+      {
+        "front": "Division R1 ÷ R2",
+        "back": "Attributs de R2 ⊂ R1 ; résultat = attributs R1 − R2 ; les valeurs associées à TOUS les tuples de R2 (« all »)."
+      },
+      {
+        "front": "Rename ρ",
+        "back": "ρx(E), ρA1..An(E), ρx(A1..An)(E), ρnew/old(E). Ne modifie pas la relation d'origine. SQL : AS."
+      },
+      {
+        "front": "Max sans agrégat",
+        "back": "∏CPI(S) − ∏A.CPI(σA.CPI<B.CPI(ρA(S) × ρB(S)))."
+      },
+      {
+        "front": "Aggregate 𝒢",
+        "back": "𝒢 sum/max/min/avg/count(col) (R) → une valeur par fonction."
       }
     ],
-    "lesson": "# Database Design — Week 10 · Relational Algebra 3 : Cross Product & Joins\n\n**Cours** : Lecture 15, *Relational Algebra Operations – 3* : le **Cartesian\n(Cross) Product ×**, la **Natural / Inner Join ⋈** et les **Outer Joins**\n(**left ⟕, right ⟖, full ⟗**), avec des requêtes sur **plusieurs tables**\n(Student, Department, Academic, Guide, Faculty).\n\n> **En bref.** **R1 × R2** associe **chaque** tuple de R1 à **chaque** tuple\n> de R2 : **attributs = attributs de R1 + attributs de R2**, **tuples = n1 ×\n> n2**. La **natural join R1 ⋈ R2** = cross product, puis on **garde les\n> lignes où les attributs communs sont égaux**, puis on **supprime la colonne\n> en double** ; il faut **au moins un attribut commun**. Les **outer joins**\n> récupèrent les lignes **sans correspondance** et complètent avec **NULL** :\n> **left** garde tout R1, **right** garde tout R2, **full** garde les deux.\n\n---\n\n## 1. Cartesian Product (Cross Product) ×\n\n| | |\n|---|---|\n| **Symbol** | **×** (Cross) |\n| **Notation** | **Relation-1 (R1) × Relation-2 (R2)** ou **Algebra-1 × Algebra-2** |\n| **Operation** | multiplie **chaque tuple** de R1 par **chaque tuple** de R2 |\n| **Attributs du résultat** | attributs de R1 **+** attributs de R2 |\n| **Tuples du résultat** | tuples de R1 **×** tuples de R2 |\n\nSi les deux relations ont un attribut **du même nom**, on les distingue par\n**relation-name.attribute-name** : `Student.RNo`, `Result.RNo`.\n\n```diagram\n{\n  \"title\": \"(Student) × (Result) : 2 × 2 = 4 tuples, 3 + 2 = 5 attributs. Chaque étudiant est associé à CHAQUE résultat, même ceux qui ne sont pas les siens.\",\n  \"nodes\": [\n    { \"id\": \"s\", \"x\": 90, \"y\": 30, \"shape\": \"table\", \"size\": 11, \"label\": \"Student\", \"rows\": [[\"RNo\",\"Name\",\"Branch\"],[\"101\",\"Raju\",\"CE\"],[\"102\",\"Mitesh\",\"ME\"]], \"cols\": [45,55,50] },\n    { \"id\": \"r\", \"x\": 90, \"y\": 150, \"shape\": \"table\", \"size\": 11, \"label\": \"Result\", \"rows\": [[\"RNo\",\"SPI\"],[\"101\",\"8\"],[\"102\",\"9\"]], \"cols\": [45,40] },\n    { \"id\": \"o\", \"x\": 420, \"y\": 70, \"shape\": \"table\", \"size\": 11, \"label\": \"(Student) × (Result)\", \"rows\": [[\"Student.RNo\",\"Name\",\"Branch\",\"Result.RNo\",\"SPI\"],[\"101\",\"Raju\",\"CE\",\"101\",\"8\"],[\"101\",\"Raju\",\"CE\",\"102\",\"9\"],[\"102\",\"Mitesh\",\"ME\",\"101\",\"8\"],[\"102\",\"Mitesh\",\"ME\",\"102\",\"9\"]], \"mark\": [1,4], \"cols\": [80,55,50,75,35] }\n  ],\n  \"edges\": [ { \"from\": \"s\", \"to\": \"o\", \"label\": \"×\" }, { \"from\": \"r\", \"to\": \"o\" } ]\n}\n```\n\nOn peut faire le produit **d'expressions** :\n\n| Requête | Algèbre | Résultat |\n|---|---|---|\n| seulement RNo, Name, Branch de Student et RNo, SPI, BL de Result | **∏<sub>RNo, Name, Branch</sub>(Student) × ∏<sub>RNo, SPI, BL</sub>(Result)** | 2 × 2 = 4 tuples, 6 attributs |\n| seulement les étudiants **CE en Sem 3** et les résultats **SPI > 7 et BL < 1** | **σ<sub>Branch='CE' ∧ Sem=3</sub>(Student) × σ<sub>SPI>7 ∧ BL<1</sub>(Result)** | 2 étudiants (Raju, Om) × 1 résultat (103) = **2** tuples |\n\n> Le cross product **ne vérifie rien** : il fabrique des lignes\n> **incohérentes** (Raju associé au SPI de l'étudiant 102). C'est la jointure\n> qui les élimine.\n\n## 2. Natural Join / Inner Join ⋈\n\n| | |\n|---|---|\n| **Symbol** | **⋈** |\n| **Notation** | **Relation-1 (R1) ⋈ Relation-2 (R2)** ou **Algebra-1 ⋈ Algebra-2** |\n| **Operation** | récupère les **données cohérentes** de plusieurs relations : combine les lignes qui **satisfont la condition** (valeurs égales sur l'attribut commun) |\n| **Condition** | il faut **au moins un attribut (colonne) commun** aux deux relations |\n\n```flowchart\n{\n  \"title\": \"Les 3 étapes d'une natural join.\",\n  \"nodes\": [\n    { \"id\": \"s\", \"kind\": \"start\", \"label\": \"R1 ⋈ R2\" },\n    { \"id\": \"a\", \"kind\": \"process\", \"label\": \"Step 1 : Cartesian product R1 × R2\" },\n    { \"id\": \"b\", \"kind\": \"process\", \"label\": \"Step 2 : supprimer les tuples incohérents\\n(R1.attr commun ≠ R2.attr commun)\" },\n    { \"id\": \"c\", \"kind\": \"process\", \"label\": \"Step 3 : supprimer la colonne en double\" },\n    { \"id\": \"e\", \"kind\": \"end\", \"label\": \"Résultat\" }\n  ],\n  \"edges\": [ { \"from\": \"s\", \"to\": \"a\" }, { \"from\": \"a\", \"to\": \"b\" }, { \"from\": \"b\", \"to\": \"c\" }, { \"from\": \"c\", \"to\": \"e\" } ]\n}\n```\n\n```diagram\n{\n  \"title\": \"(Student) ⋈ (Result) : Result ne contient que 101 et 103. Seul 101 existe des deux côtés → une seule ligne.\",\n  \"nodes\": [\n    { \"id\": \"s\", \"x\": 80, \"y\": 30, \"shape\": \"table\", \"size\": 11, \"label\": \"Student\", \"rows\": [[\"RNo\",\"Name\",\"Branch\"],[\"101\",\"Raju\",\"CE\"],[\"102\",\"Mitesh\",\"ME\"]], \"cols\": [45,55,50] },\n    { \"id\": \"r\", \"x\": 80, \"y\": 150, \"shape\": \"table\", \"size\": 11, \"label\": \"Result\", \"rows\": [[\"RNo\",\"SPI\"],[\"101\",\"8\"],[\"103\",\"9\"]], \"cols\": [45,40] },\n    { \"id\": \"x\", \"x\": 360, \"y\": 60, \"shape\": \"table\", \"size\": 11, \"label\": \"Step 1 : ×  (4 tuples)\", \"rows\": [[\"S.RNo\",\"Name\",\"Branch\",\"R.RNo\",\"SPI\"],[\"101\",\"Raju\",\"CE\",\"101\",\"8\"],[\"101\",\"Raju\",\"CE\",\"103\",\"9\"],[\"102\",\"Mitesh\",\"ME\",\"101\",\"8\"],[\"102\",\"Mitesh\",\"ME\",\"103\",\"9\"]], \"mark\": [1], \"cols\": [45,55,50,45,35] },\n    { \"id\": \"o\", \"x\": 660, \"y\": 60, \"shape\": \"table\", \"size\": 11, \"label\": \"Step 2 (S.RNo = R.RNo) + 3\", \"rows\": [[\"RNo\",\"Name\",\"Branch\",\"SPI\"],[\"101\",\"Raju\",\"CE\",\"8\"]], \"cols\": [45,50,50,35] }\n  ],\n  \"edges\": [ { \"from\": \"s\", \"to\": \"x\" }, { \"from\": \"r\", \"to\": \"x\" }, { \"from\": \"x\", \"to\": \"o\" } ]\n}\n```\n\nDeuxième exemple : **(Branch) ⋈ (Faculty)** sur l'attribut commun **BID** :\n\n| BID | BName | HOD | FID | FName |\n|---|---|---|---|---|\n| 1 | CE | Shah | 101 | Raj |\n| 2 | ME | Patel | 103 | Meet |\n\nÉquivalent SQL : `SELECT * FROM Student NATURAL JOIN Result;` ou\n`SELECT … FROM Student s JOIN Result r ON s.RNo = r.RNo;`.\n\n## 3. Requêtes sur plusieurs tables\n\nLe schéma des exemples et exercices :\n\n```diagram\n{\n  \"title\": \"Les 5 relations. Les attributs communs (Rno, Did, Fid) servent aux natural joins.\",\n  \"nodes\": [\n    { \"id\": \"st\", \"x\": 120, \"y\": 40, \"w\": 270, \"label\": \"Student (Rno, Sname, Address, City, Mobile)\", \"tone\": \"sky\", \"filled\": true, \"size\": 11 },\n    { \"id\": \"ac\", \"x\": 120, \"y\": 140, \"w\": 220, \"label\": \"Academic (Rno, Did, SPI, CPI, Backlog)\", \"tone\": \"amber\", \"filled\": true, \"size\": 11 },\n    { \"id\": \"de\", \"x\": 120, \"y\": 240, \"w\": 220, \"label\": \"Department (Did, Dname)\", \"tone\": \"emerald\", \"filled\": true, \"size\": 11 },\n    { \"id\": \"gu\", \"x\": 450, \"y\": 40, \"w\": 220, \"label\": \"Guide (Rno, PName, Fid)\", \"tone\": \"violet\", \"filled\": true, \"size\": 11 },\n    { \"id\": \"fa\", \"x\": 450, \"y\": 200, \"w\": 240, \"label\": \"Faculty (Fid, Fname, Subject, Did, Salary)\", \"tone\": \"rose\", \"filled\": true, \"size\": 11 }\n  ],\n  \"edges\": [\n    { \"from\": \"st\", \"to\": \"ac\", \"arrow\": \"none\", \"label\": \"Rno\" },\n    { \"from\": \"ac\", \"to\": \"de\", \"arrow\": \"none\", \"label\": \"Did\" },\n    { \"from\": \"st\", \"to\": \"gu\", \"arrow\": \"none\", \"label\": \"Rno\" },\n    { \"from\": \"gu\", \"to\": \"fa\", \"arrow\": \"none\", \"label\": \"Fid\" },\n    { \"from\": \"fa\", \"to\": \"de\", \"arrow\": \"none\", \"label\": \"Did\" }\n  ]\n}\n```\n\n**Méthode** : repérer **les tables qui contiennent** les colonnes demandées et\ncelles de la condition ; les **joindre** (en suivant les attributs communs) ;\nappliquer **σ** ; puis **∏**.\n\n| Requête (slides) | Algèbre |\n|---|---|\n| nom des étudiants avec leur département et leur SPI, pour le département **CE** | **∏<sub>Sname, Dname, SPI</sub>(σ<sub>Dname='CE'</sub>(Student ⋈ (Department ⋈ Academic)))** |\n| nom des étudiants et nom de leur projet, dont le guide est « K. R » | **∏<sub>Sname, PName</sub>(σ<sub>Fname='K. R'</sub>(Student ⋈ (Guide ⋈ Faculty)))** |\n\n> La slide écrit le guide « K. R » dans la question et « K.H » dans la\n> réponse : c'est la même requête, seule la valeur change.\n\n### Exercices (corrigé proposé)\n\n| # | Requête | Algèbre relationnelle |\n|---|---|---|\n| 1 | nom des étudiants et département, **backlog 0** | **∏<sub>Sname, Dname</sub>(σ<sub>Backlog=0</sub>(Student ⋈ Academic ⋈ Department))** |\n| 2 | nom, département et salaire des enseignants : salaire **> 25000** et département **CE** | **∏<sub>Fname, Dname, Salary</sub>(σ<sub>Salary>25000 ∧ Dname='CE'</sub>(Faculty ⋈ Department))** |\n| 3 | nom des enseignants de **CE et ME** dont le salaire **> 50000** | **∏<sub>Fname</sub>(σ<sub>(Dname='CE' ∨ Dname='ME') ∧ Salary>50000</sub>(Faculty ⋈ Department))** |\n| 4 | nom des étudiants et projet, étudiants de **CE** dont le guide est « Z.Z. Patel » | **∏<sub>Sname, PName</sub>(σ<sub>Dname='CE' ∧ Fname='Z.Z. Patel'</sub>(Student ⋈ Academic ⋈ Department ⋈ Guide ⋈ Faculty))** |\n| 5 | nom et département des enseignants de **CE** qui enseignent **« CPU »** avec un salaire **> 25000** | **∏<sub>Fname, Dname</sub>(σ<sub>Dname='CE' ∧ Subject='CPU' ∧ Salary>25000</sub>(Faculty ⋈ Department))** |\n| 6 | nom des étudiants et département, projet **« Hackathon »** avec le guide « I. I. Shah » | **∏<sub>Sname, Dname</sub>(σ<sub>PName='Hackathon' ∧ Fname='I. I. Shah'</sub>(Student ⋈ Academic ⋈ Department ⋈ Guide ⋈ Faculty))** |\n\n> **Subtilité (n° 4 et 6) :** une natural join égalise **tous** les attributs\n> de même nom. **Did** est à la fois dans Academic et dans Faculty : joindre\n> les cinq tables d'un coup impose donc que le **guide soit du même\n> département que l'étudiant**. Si l'énoncé ne le garantit pas, on joint\n> séparément : **∏<sub>Sname, PName</sub>(σ<sub>Dname='CE'</sub>(Student ⋈\n> Academic ⋈ Department) ⋈ ∏<sub>Rno, PName</sub>(σ<sub>Fname='Z.Z.\n> Patel'</sub>(Guide ⋈ Faculty)))**. Au quiz, la forme des slides (tout\n> joindre, puis σ, puis ∏) est attendue.\n\n## 4. Outer Joins\n\nDans une natural join, les lignes **sans correspondance disparaissent**. Pour\nles garder, on utilise une **outer join** ; les attributs manquants sont\n**complétés par NULL**. Il faut **un attribut commun**.\n\n| Outer join | Symbole | Garde toutes les lignes de… |\n|---|---|---|\n| **Left Outer Join** | **⟕** | la relation de **gauche** (R1) |\n| **Right Outer Join** | **⟖** | la relation de **droite** (R2) |\n| **Full Outer Join** | **⟗** | des **deux** (left + right) |\n\n```diagram\n{\n  \"title\": \"Student (101 Raj, 102 Meet) et Result (101, 103). 101 correspond ; 102 n'a pas de résultat ; 103 n'a pas d'étudiant.\",\n  \"nodes\": [\n    { \"id\": \"s\", \"x\": 80, \"y\": 30, \"shape\": \"table\", \"size\": 11, \"label\": \"Student\", \"rows\": [[\"RollNo\",\"Name\",\"Branch\"],[\"101\",\"Raj\",\"CE\"],[\"102\",\"Meet\",\"ME\"]], \"cols\": [55,45,50] },\n    { \"id\": \"r\", \"x\": 80, \"y\": 150, \"shape\": \"table\", \"size\": 11, \"label\": \"Result\", \"rows\": [[\"RollNo\",\"SPI\"],[\"101\",\"8\"],[\"103\",\"9\"]], \"cols\": [55,40] },\n    { \"id\": \"l\", \"x\": 330, \"y\": 30, \"shape\": \"table\", \"size\": 11, \"label\": \"Student ⟕ Result\", \"rows\": [[\"RollNo\",\"Name\",\"Branch\",\"SPI\"],[\"101\",\"Raj\",\"CE\",\"8\"],[\"102\",\"Meet\",\"ME\",\"NULL\"]], \"mark\": [2], \"cols\": [55,45,50,45] },\n    { \"id\": \"rr\", \"x\": 330, \"y\": 150, \"shape\": \"table\", \"size\": 11, \"label\": \"Student ⟖ Result\", \"rows\": [[\"RollNo\",\"Name\",\"Branch\",\"SPI\"],[\"101\",\"Raj\",\"CE\",\"8\"],[\"103\",\"NULL\",\"NULL\",\"9\"]], \"mark\": [2], \"cols\": [55,45,50,45] },\n    { \"id\": \"f\", \"x\": 590, \"y\": 80, \"shape\": \"table\", \"size\": 11, \"label\": \"Student ⟗ Result\", \"rows\": [[\"RollNo\",\"Name\",\"Branch\",\"SPI\"],[\"101\",\"Raj\",\"CE\",\"8\"],[\"102\",\"Meet\",\"ME\",\"NULL\"],[\"103\",\"NULL\",\"NULL\",\"9\"]], \"mark\": [2,3], \"cols\": [55,45,50,45] }\n  ],\n  \"edges\": []\n}\n```\n\n| Expression | Résultat |\n|---|---|\n| **(Student) ⋈ (Result)** | 101 Raj CE 8 (une seule ligne) |\n| **(Student) ⟕ (Result)** | 101 Raj CE 8 ; **102 Meet ME NULL** |\n| **(Student) ⟖ (Result)** | 101 Raj CE 8 ; **103 NULL NULL 9** |\n| **(Student) ⟗ (Result)** | 101 ; 102 (SPI NULL) ; 103 (Name, Branch NULL) |\n| **∏<sub>RollNo, Name, SPI</sub>((Student) ⟕ (Result))** | 101 Raj 8 ; 102 Meet NULL |\n| **∏<sub>RollNo, Name, SPI</sub>((Student) ⟖ (Result))** | 101 Raj 8 ; 103 NULL 9 |\n\n### Les « Exercise » des slides : inverser l'ordre\n\n| Expression | Résultat |\n|---|---|\n| **(Result) ⟕ (Student)** | garde **tout Result** : 101 → Raj CE 8 ; **103 → NULL NULL 9** (= Student ⟖ Result) |\n| **(Result) ⟖ (Student)** | garde **tout Student** : 101 ; **102 Meet ME NULL** (= Student ⟕ Result) |\n| **(Result) ⟗ (Student)** | **mêmes lignes** que Student ⟗ Result (la full outer join est symétrique) |\n\n> **À retenir :** R1 ⟕ R2 = R2 ⟖ R1 (mêmes lignes, colonnes dans un autre\n> ordre). La **full** outer join ne dépend pas de l'ordre.\n\nÉquivalents SQL : `LEFT JOIN`, `RIGHT JOIN`, `FULL OUTER JOIN`.\n\n---\n\n## Pièges d'exam\n\n- **×** : tuples **multipliés** (n1 × n2), attributs **additionnés** ; aucune\n  condition, lignes incohérentes incluses.\n- **⋈** = × + garder les égalités sur l'attribut commun + supprimer la\n  colonne doublon ; **pas d'attribut commun = pas de natural join**.\n- Une natural join égalise **tous** les attributs de même nom (Did !).\n- Outer join : les lignes sans correspondance reçoivent **NULL** ;\n  **left** = tout le gauche, **right** = tout le droit, **full** = tout.\n- R1 ⟕ R2 ≡ R2 ⟖ R1.\n- Requête multi-tables : **joindre → σ → ∏**.\n\n## À retenir\n\n- R1 × R2 : attributs R1 + R2, tuples R1 × R2 ; `Relation.attribut` pour\n  lever l'ambiguïté.\n- R1 ⋈ R2 : 3 étapes (×, filtre, colonne doublon).\n- ⟕ ⟖ ⟗ : NULL pour les lignes sans correspondance.\n- Forme type : **∏<sub>colonnes</sub>(σ<sub>condition</sub>(T1 ⋈ T2 ⋈ …))**.\n"
+    "lesson": "# Database Design — Week 10 · Relational Algebra 3 & 4 : Joins, Set Operators, Division, Rename, Aggregates\n\n**Cours** : deux lectures cette semaine.\n\n- **Lecture 15**, *Relational Algebra Operations – 3* : le **Cartesian (Cross)\n  Product ×**, la **Natural / Inner Join ⋈** et les **Outer Joins** (**left\n  ⟕, right ⟖, full ⟗**), avec des requêtes sur **plusieurs tables**\n  (Student, Department, Academic, Guide, Faculty).\n- **Lecture 16**, *Relational Algebra Operations – 4* : les **set operators**\n  (**∪ ∩ −**, sections 3.6), la **division ÷** (3.7), le **rename ρ** (3.8)\n  et les **aggregate functions 𝒢** (3.9), avec l'exercice\n  Employee / Works / Company / Managers.\n\n> **En bref.** **R1 × R2** associe **chaque** tuple de R1 à **chaque** tuple\n> de R2 : **attributs = attributs de R1 + attributs de R2**, **tuples = n1 ×\n> n2**. La **natural join R1 ⋈ R2** = cross product, puis on **garde les\n> lignes où les attributs communs sont égaux**, puis on **supprime la colonne\n> en double** ; il faut **au moins un attribut commun**. Les **outer joins**\n> récupèrent les lignes **sans correspondance** et complètent avec **NULL** :\n> **left** garde tout R1, **right** garde tout R2, **full** garde les deux.\n>\n> **∪ ∩ −** exigent deux relations **union compatible** (**même nombre de\n> colonnes**, **mêmes types** colonne par colonne) ; ∪ et ∩ sont\n> **commutatifs**, **− ne l'est pas**. **R1 ÷ R2** = les valeurs de R1\n> associées à **TOUS** les tuples de R2 (« **pour tous** », attributs = R1 −\n> R2). **ρ** renomme la relation et/ou ses attributs. **𝒢** applique **sum,\n> max, min, avg, count** et renvoie **une seule valeur** par fonction.\n\n---\n\n## 1. Cartesian Product (Cross Product) ×\n\n| | |\n|---|---|\n| **Symbol** | **×** (Cross) |\n| **Notation** | **Relation-1 (R1) × Relation-2 (R2)** ou **Algebra-1 × Algebra-2** |\n| **Operation** | multiplie **chaque tuple** de R1 par **chaque tuple** de R2 |\n| **Attributs du résultat** | attributs de R1 **+** attributs de R2 |\n| **Tuples du résultat** | tuples de R1 **×** tuples de R2 |\n\nSi les deux relations ont un attribut **du même nom**, on les distingue par\n**relation-name.attribute-name** : `Student.RNo`, `Result.RNo`.\n\n```diagram\n{\n  \"title\": \"(Student) × (Result) : 2 × 2 = 4 tuples, 3 + 2 = 5 attributs. Chaque étudiant est associé à CHAQUE résultat, même ceux qui ne sont pas les siens.\",\n  \"nodes\": [\n    { \"id\": \"s\", \"x\": 90, \"y\": 30, \"shape\": \"table\", \"size\": 11, \"label\": \"Student\", \"rows\": [[\"RNo\",\"Name\",\"Branch\"],[\"101\",\"Raju\",\"CE\"],[\"102\",\"Mitesh\",\"ME\"]], \"cols\": [45,55,50] },\n    { \"id\": \"r\", \"x\": 90, \"y\": 150, \"shape\": \"table\", \"size\": 11, \"label\": \"Result\", \"rows\": [[\"RNo\",\"SPI\"],[\"101\",\"8\"],[\"102\",\"9\"]], \"cols\": [45,40] },\n    { \"id\": \"o\", \"x\": 420, \"y\": 70, \"shape\": \"table\", \"size\": 11, \"label\": \"(Student) × (Result)\", \"rows\": [[\"Student.RNo\",\"Name\",\"Branch\",\"Result.RNo\",\"SPI\"],[\"101\",\"Raju\",\"CE\",\"101\",\"8\"],[\"101\",\"Raju\",\"CE\",\"102\",\"9\"],[\"102\",\"Mitesh\",\"ME\",\"101\",\"8\"],[\"102\",\"Mitesh\",\"ME\",\"102\",\"9\"]], \"mark\": [1,4], \"cols\": [80,55,50,75,35] }\n  ],\n  \"edges\": [ { \"from\": \"s\", \"to\": \"o\", \"label\": \"×\" }, { \"from\": \"r\", \"to\": \"o\" } ]\n}\n```\n\nOn peut faire le produit **d'expressions** :\n\n| Requête | Algèbre | Résultat |\n|---|---|---|\n| seulement RNo, Name, Branch de Student et RNo, SPI, BL de Result | **∏<sub>RNo, Name, Branch</sub>(Student) × ∏<sub>RNo, SPI, BL</sub>(Result)** | 2 × 2 = 4 tuples, 6 attributs |\n| seulement les étudiants **CE en Sem 3** et les résultats **SPI > 7 et BL < 1** | **σ<sub>Branch='CE' ∧ Sem=3</sub>(Student) × σ<sub>SPI>7 ∧ BL<1</sub>(Result)** | 2 étudiants (Raju, Om) × 1 résultat (103) = **2** tuples |\n\n> Le cross product **ne vérifie rien** : il fabrique des lignes\n> **incohérentes** (Raju associé au SPI de l'étudiant 102). C'est la jointure\n> qui les élimine.\n\n## 2. Natural Join / Inner Join ⋈\n\n| | |\n|---|---|\n| **Symbol** | **⋈** |\n| **Notation** | **Relation-1 (R1) ⋈ Relation-2 (R2)** ou **Algebra-1 ⋈ Algebra-2** |\n| **Operation** | récupère les **données cohérentes** de plusieurs relations : combine les lignes qui **satisfont la condition** (valeurs égales sur l'attribut commun) |\n| **Condition** | il faut **au moins un attribut (colonne) commun** aux deux relations |\n\n```flowchart\n{\n  \"title\": \"Les 3 étapes d'une natural join.\",\n  \"nodes\": [\n    { \"id\": \"s\", \"kind\": \"start\", \"label\": \"R1 ⋈ R2\" },\n    { \"id\": \"a\", \"kind\": \"process\", \"label\": \"Step 1 : Cartesian product R1 × R2\" },\n    { \"id\": \"b\", \"kind\": \"process\", \"label\": \"Step 2 : supprimer les tuples incohérents\\n(R1.attr commun ≠ R2.attr commun)\" },\n    { \"id\": \"c\", \"kind\": \"process\", \"label\": \"Step 3 : supprimer la colonne en double\" },\n    { \"id\": \"e\", \"kind\": \"end\", \"label\": \"Résultat\" }\n  ],\n  \"edges\": [ { \"from\": \"s\", \"to\": \"a\" }, { \"from\": \"a\", \"to\": \"b\" }, { \"from\": \"b\", \"to\": \"c\" }, { \"from\": \"c\", \"to\": \"e\" } ]\n}\n```\n\n```diagram\n{\n  \"title\": \"(Student) ⋈ (Result) : Result ne contient que 101 et 103. Seul 101 existe des deux côtés → une seule ligne.\",\n  \"nodes\": [\n    { \"id\": \"s\", \"x\": 80, \"y\": 30, \"shape\": \"table\", \"size\": 11, \"label\": \"Student\", \"rows\": [[\"RNo\",\"Name\",\"Branch\"],[\"101\",\"Raju\",\"CE\"],[\"102\",\"Mitesh\",\"ME\"]], \"cols\": [45,55,50] },\n    { \"id\": \"r\", \"x\": 80, \"y\": 150, \"shape\": \"table\", \"size\": 11, \"label\": \"Result\", \"rows\": [[\"RNo\",\"SPI\"],[\"101\",\"8\"],[\"103\",\"9\"]], \"cols\": [45,40] },\n    { \"id\": \"x\", \"x\": 360, \"y\": 60, \"shape\": \"table\", \"size\": 11, \"label\": \"Step 1 : ×  (4 tuples)\", \"rows\": [[\"S.RNo\",\"Name\",\"Branch\",\"R.RNo\",\"SPI\"],[\"101\",\"Raju\",\"CE\",\"101\",\"8\"],[\"101\",\"Raju\",\"CE\",\"103\",\"9\"],[\"102\",\"Mitesh\",\"ME\",\"101\",\"8\"],[\"102\",\"Mitesh\",\"ME\",\"103\",\"9\"]], \"mark\": [1], \"cols\": [45,55,50,45,35] },\n    { \"id\": \"o\", \"x\": 660, \"y\": 60, \"shape\": \"table\", \"size\": 11, \"label\": \"Step 2 (S.RNo = R.RNo) + 3\", \"rows\": [[\"RNo\",\"Name\",\"Branch\",\"SPI\"],[\"101\",\"Raju\",\"CE\",\"8\"]], \"cols\": [45,50,50,35] }\n  ],\n  \"edges\": [ { \"from\": \"s\", \"to\": \"x\" }, { \"from\": \"r\", \"to\": \"x\" }, { \"from\": \"x\", \"to\": \"o\" } ]\n}\n```\n\nDeuxième exemple : **(Branch) ⋈ (Faculty)** sur l'attribut commun **BID** :\n\n| BID | BName | HOD | FID | FName |\n|---|---|---|---|---|\n| 1 | CE | Shah | 101 | Raj |\n| 2 | ME | Patel | 103 | Meet |\n\nÉquivalent SQL : `SELECT * FROM Student NATURAL JOIN Result;` ou\n`SELECT … FROM Student s JOIN Result r ON s.RNo = r.RNo;`.\n\n## 3. Requêtes sur plusieurs tables\n\nLe schéma des exemples et exercices :\n\n```diagram\n{\n  \"title\": \"Les 5 relations. Les attributs communs (Rno, Did, Fid) servent aux natural joins.\",\n  \"nodes\": [\n    { \"id\": \"st\", \"x\": 120, \"y\": 40, \"w\": 270, \"label\": \"Student (Rno, Sname, Address, City, Mobile)\", \"tone\": \"sky\", \"filled\": true, \"size\": 11 },\n    { \"id\": \"ac\", \"x\": 120, \"y\": 140, \"w\": 220, \"label\": \"Academic (Rno, Did, SPI, CPI, Backlog)\", \"tone\": \"amber\", \"filled\": true, \"size\": 11 },\n    { \"id\": \"de\", \"x\": 120, \"y\": 240, \"w\": 220, \"label\": \"Department (Did, Dname)\", \"tone\": \"emerald\", \"filled\": true, \"size\": 11 },\n    { \"id\": \"gu\", \"x\": 450, \"y\": 40, \"w\": 220, \"label\": \"Guide (Rno, PName, Fid)\", \"tone\": \"violet\", \"filled\": true, \"size\": 11 },\n    { \"id\": \"fa\", \"x\": 450, \"y\": 200, \"w\": 240, \"label\": \"Faculty (Fid, Fname, Subject, Did, Salary)\", \"tone\": \"rose\", \"filled\": true, \"size\": 11 }\n  ],\n  \"edges\": [\n    { \"from\": \"st\", \"to\": \"ac\", \"arrow\": \"none\", \"label\": \"Rno\" },\n    { \"from\": \"ac\", \"to\": \"de\", \"arrow\": \"none\", \"label\": \"Did\" },\n    { \"from\": \"st\", \"to\": \"gu\", \"arrow\": \"none\", \"label\": \"Rno\" },\n    { \"from\": \"gu\", \"to\": \"fa\", \"arrow\": \"none\", \"label\": \"Fid\" },\n    { \"from\": \"fa\", \"to\": \"de\", \"arrow\": \"none\", \"label\": \"Did\" }\n  ]\n}\n```\n\n**Méthode** : repérer **les tables qui contiennent** les colonnes demandées et\ncelles de la condition ; les **joindre** (en suivant les attributs communs) ;\nappliquer **σ** ; puis **∏**.\n\n| Requête (slides) | Algèbre |\n|---|---|\n| nom des étudiants avec leur département et leur SPI, pour le département **CE** | **∏<sub>Sname, Dname, SPI</sub>(σ<sub>Dname='CE'</sub>(Student ⋈ (Department ⋈ Academic)))** |\n| nom des étudiants et nom de leur projet, dont le guide est « K. R » | **∏<sub>Sname, PName</sub>(σ<sub>Fname='K. R'</sub>(Student ⋈ (Guide ⋈ Faculty)))** |\n\n> La slide écrit le guide « K. R » dans la question et « K.H » dans la\n> réponse : c'est la même requête, seule la valeur change.\n\n### Exercices (corrigé proposé)\n\n| # | Requête | Algèbre relationnelle |\n|---|---|---|\n| 1 | nom des étudiants et département, **backlog 0** | **∏<sub>Sname, Dname</sub>(σ<sub>Backlog=0</sub>(Student ⋈ Academic ⋈ Department))** |\n| 2 | nom, département et salaire des enseignants : salaire **> 25000** et département **CE** | **∏<sub>Fname, Dname, Salary</sub>(σ<sub>Salary>25000 ∧ Dname='CE'</sub>(Faculty ⋈ Department))** |\n| 3 | nom des enseignants de **CE et ME** dont le salaire **> 50000** | **∏<sub>Fname</sub>(σ<sub>(Dname='CE' ∨ Dname='ME') ∧ Salary>50000</sub>(Faculty ⋈ Department))** |\n| 4 | nom des étudiants et projet, étudiants de **CE** dont le guide est « Z.Z. Patel » | **∏<sub>Sname, PName</sub>(σ<sub>Dname='CE' ∧ Fname='Z.Z. Patel'</sub>(Student ⋈ Academic ⋈ Department ⋈ Guide ⋈ Faculty))** |\n| 5 | nom et département des enseignants de **CE** qui enseignent **« CPU »** avec un salaire **> 25000** | **∏<sub>Fname, Dname</sub>(σ<sub>Dname='CE' ∧ Subject='CPU' ∧ Salary>25000</sub>(Faculty ⋈ Department))** |\n| 6 | nom des étudiants et département, projet **« Hackathon »** avec le guide « I. I. Shah » | **∏<sub>Sname, Dname</sub>(σ<sub>PName='Hackathon' ∧ Fname='I. I. Shah'</sub>(Student ⋈ Academic ⋈ Department ⋈ Guide ⋈ Faculty))** |\n\n> **Subtilité (n° 4 et 6) :** une natural join égalise **tous** les attributs\n> de même nom. **Did** est à la fois dans Academic et dans Faculty : joindre\n> les cinq tables d'un coup impose donc que le **guide soit du même\n> département que l'étudiant**. Si l'énoncé ne le garantit pas, on joint\n> séparément : **∏<sub>Sname, PName</sub>(σ<sub>Dname='CE'</sub>(Student ⋈\n> Academic ⋈ Department) ⋈ ∏<sub>Rno, PName</sub>(σ<sub>Fname='Z.Z.\n> Patel'</sub>(Guide ⋈ Faculty)))**. Au quiz, la forme des slides (tout\n> joindre, puis σ, puis ∏) est attendue.\n\n## 4. Outer Joins\n\nDans une natural join, les lignes **sans correspondance disparaissent**. Pour\nles garder, on utilise une **outer join** ; les attributs manquants sont\n**complétés par NULL**. Il faut **un attribut commun**.\n\n| Outer join | Symbole | Garde toutes les lignes de… |\n|---|---|---|\n| **Left Outer Join** | **⟕** | la relation de **gauche** (R1) |\n| **Right Outer Join** | **⟖** | la relation de **droite** (R2) |\n| **Full Outer Join** | **⟗** | des **deux** (left + right) |\n\n```diagram\n{\n  \"title\": \"Student (101 Raj, 102 Meet) et Result (101, 103). 101 correspond ; 102 n'a pas de résultat ; 103 n'a pas d'étudiant.\",\n  \"nodes\": [\n    { \"id\": \"s\", \"x\": 80, \"y\": 30, \"shape\": \"table\", \"size\": 11, \"label\": \"Student\", \"rows\": [[\"RollNo\",\"Name\",\"Branch\"],[\"101\",\"Raj\",\"CE\"],[\"102\",\"Meet\",\"ME\"]], \"cols\": [55,45,50] },\n    { \"id\": \"r\", \"x\": 80, \"y\": 150, \"shape\": \"table\", \"size\": 11, \"label\": \"Result\", \"rows\": [[\"RollNo\",\"SPI\"],[\"101\",\"8\"],[\"103\",\"9\"]], \"cols\": [55,40] },\n    { \"id\": \"l\", \"x\": 330, \"y\": 30, \"shape\": \"table\", \"size\": 11, \"label\": \"Student ⟕ Result\", \"rows\": [[\"RollNo\",\"Name\",\"Branch\",\"SPI\"],[\"101\",\"Raj\",\"CE\",\"8\"],[\"102\",\"Meet\",\"ME\",\"NULL\"]], \"mark\": [2], \"cols\": [55,45,50,45] },\n    { \"id\": \"rr\", \"x\": 330, \"y\": 150, \"shape\": \"table\", \"size\": 11, \"label\": \"Student ⟖ Result\", \"rows\": [[\"RollNo\",\"Name\",\"Branch\",\"SPI\"],[\"101\",\"Raj\",\"CE\",\"8\"],[\"103\",\"NULL\",\"NULL\",\"9\"]], \"mark\": [2], \"cols\": [55,45,50,45] },\n    { \"id\": \"f\", \"x\": 590, \"y\": 80, \"shape\": \"table\", \"size\": 11, \"label\": \"Student ⟗ Result\", \"rows\": [[\"RollNo\",\"Name\",\"Branch\",\"SPI\"],[\"101\",\"Raj\",\"CE\",\"8\"],[\"102\",\"Meet\",\"ME\",\"NULL\"],[\"103\",\"NULL\",\"NULL\",\"9\"]], \"mark\": [2,3], \"cols\": [55,45,50,45] }\n  ],\n  \"edges\": []\n}\n```\n\n| Expression | Résultat |\n|---|---|\n| **(Student) ⋈ (Result)** | 101 Raj CE 8 (une seule ligne) |\n| **(Student) ⟕ (Result)** | 101 Raj CE 8 ; **102 Meet ME NULL** |\n| **(Student) ⟖ (Result)** | 101 Raj CE 8 ; **103 NULL NULL 9** |\n| **(Student) ⟗ (Result)** | 101 ; 102 (SPI NULL) ; 103 (Name, Branch NULL) |\n| **∏<sub>RollNo, Name, SPI</sub>((Student) ⟕ (Result))** | 101 Raj 8 ; 102 Meet NULL |\n| **∏<sub>RollNo, Name, SPI</sub>((Student) ⟖ (Result))** | 101 Raj 8 ; 103 NULL 9 |\n\n### Les « Exercise » des slides : inverser l'ordre\n\n| Expression | Résultat |\n|---|---|\n| **(Result) ⟕ (Student)** | garde **tout Result** : 101 → Raj CE 8 ; **103 → NULL NULL 9** (= Student ⟖ Result) |\n| **(Result) ⟖ (Student)** | garde **tout Student** : 101 ; **102 Meet ME NULL** (= Student ⟕ Result) |\n| **(Result) ⟗ (Student)** | **mêmes lignes** que Student ⟗ Result (la full outer join est symétrique) |\n\n> **À retenir :** R1 ⟕ R2 = R2 ⟖ R1 (mêmes lignes, colonnes dans un autre\n> ordre). La **full** outer join ne dépend pas de l'ordre.\n\nÉquivalents SQL : `LEFT JOIN`, `RIGHT JOIN`, `FULL OUTER JOIN`.\n\n## 5. Set Operators ∪ ∩ − (Lecture 16)\n\nLes set operators **combinent le résultat de deux requêtes** en un seul.\n\n| # | Set operator | Symbole | Garde les tuples… | SQL |\n|---|---|---|---|---|\n| 1 | **Union** | **∪** | de R1 **ou** de R2 (ou des deux), **sans doublon** | `UNION` |\n| 2 | **Intersect / Intersection** | **∩** | **communs** à R1 **et** R2 | `INTERSECT` |\n| 3 | **Minus / Set difference** | **−** | de R1 **mais pas** de R2 | `EXCEPT` (`MINUS` en Oracle) |\n\n### Condition : union compatible\n\nLes deux entrées doivent être **union compatible** :\n\n1. **même nombre de colonnes** ;\n2. les colonnes **correspondantes** (1re avec 1re, 2e avec 2e…) ont le **même\n   type / domaine**. Les **noms** peuvent être différents.\n\n| Tables | Compatible ? | Pourquoi |\n|---|---|---|\n| A (First_name char, Last_name char, Date_of_Birth **date**) / B (FName char, LName char, PhoneNumber **number**) | **Non** | 3 colonnes chacune, mais la 3e n'a pas le même type |\n| A (…, Date_of_Birth **date**) / B (FName, LName, DOB **date**) | **Oui** | 3 colonnes, mêmes types (noms différents : peu importe) |\n| Person (PersonID, Name, Address, **Hobby**) / Professor (ProfessorID, Name, OfficeAddress, **Salary**) | **Non** | 4 colonnes, mais la 4e n'a pas le même type |\n| **∏<sub>Name, Address</sub>(Person)** / **∏<sub>Name, OfficeAddress</sub>(Professor)** | **Oui** | on **projette** d'abord : 2 colonnes de même type |\n\n> **Astuce d'exam :** deux tables incompatibles deviennent compatibles si on\n> **projette** (∏) les mêmes types de colonnes des deux côtés.\n\n### Les trois opérateurs sur Customer / Employee\n\n```diagram\n{\n  \"title\": \"Customer = {Raju, Suresh, Meet}, Employee = {Meet, Suresh, Manoj}. ∪ = tout (une fois), ∩ = commun, − = à gauche seulement.\",\n  \"nodes\": [\n    { \"id\": \"c\", \"x\": 70, \"y\": 40, \"shape\": \"table\", \"size\": 11, \"label\": \"Customer\", \"rows\": [[\"Name\"],[\"Raju\"],[\"Suresh\"],[\"Meet\"]], \"cols\": [70] },\n    { \"id\": \"e\", \"x\": 70, \"y\": 175, \"shape\": \"table\", \"size\": 11, \"label\": \"Employee\", \"rows\": [[\"Name\"],[\"Meet\"],[\"Suresh\"],[\"Manoj\"]], \"cols\": [70] },\n    { \"id\": \"u\", \"x\": 300, \"y\": 40, \"shape\": \"table\", \"size\": 11, \"label\": \"Customer ∪ Employee\", \"rows\": [[\"Name\"],[\"Manoj\"],[\"Meet\"],[\"Raju\"],[\"Suresh\"]], \"cols\": [120] },\n    { \"id\": \"i\", \"x\": 480, \"y\": 40, \"shape\": \"table\", \"size\": 11, \"label\": \"Customer ∩ Employee\", \"rows\": [[\"Name\"],[\"Meet\"],[\"Suresh\"]], \"cols\": [120] },\n    { \"id\": \"m\", \"x\": 660, \"y\": 40, \"shape\": \"table\", \"size\": 11, \"label\": \"Customer − Employee\", \"rows\": [[\"Name\"],[\"Raju\"]], \"cols\": [120] },\n    { \"id\": \"m2\", \"x\": 660, \"y\": 175, \"shape\": \"table\", \"size\": 11, \"label\": \"Employee − Customer\", \"rows\": [[\"Name\"],[\"Manoj\"]], \"cols\": [120] }\n  ],\n  \"edges\": []\n}\n```\n\nLes trois « Exercise » des slides : **et si on inverse les tables ?**\n\n| Expression | Même résultat qu'avant ? |\n|---|---|\n| (Employee) **∪** (Customer) | **Oui** : l'union est **commutative** |\n| (Employee) **∩** (Customer) | **Oui** : l'intersection est **commutative** |\n| (Employee) **−** (Customer) | **Non** : on obtient **Manoj** au lieu de **Raju** |\n\n### Avec des tables à plusieurs colonnes : projeter d'abord\n\nCustomer (ID, Name, Balance) = {1 Raju 10000 ; 2 Suresh 20000}, Employee (ID,\nName, Dept, Salary) = {2 Suresh CE 8000 ; 3 Manoj ME 9000}. Customer a 3\ncolonnes, Employee 4 : **pas union compatible** tels quels. On **projette** :\n\n| Question (slides) | Algèbre | Résultat |\n|---|---|---|\n| personnes **employé ou client** | **∏<sub>Name</sub>(Customer) ∪ ∏<sub>Name</sub>(Employee)** | Manoj, Raju, Suresh |\n| personnes **employé et client** | **∏<sub>Name</sub>(Customer) ∩ ∏<sub>Name</sub>(Employee)** | Suresh |\n| **employé mais pas client** | **∏<sub>Name</sub>(Employee) − ∏<sub>Name</sub>(Customer)** | Manoj |\n| **client mais pas employé** | **∏<sub>Name</sub>(Customer) − ∏<sub>Name</sub>(Employee)** | Raju |\n\n**Corrigé des deux « Exercise » à 4 algèbres** (une ligne est un tuple\nentier : deux tuples ne sont égaux que si **toutes** leurs valeurs le sont) :\n\n| Algèbre | Résultat |\n|---|---|\n| ∏<sub>ID, Name</sub>(Customer) **∪** ∏<sub>ID, Name</sub>(Employee) | (1, Raju), (2, Suresh), (3, Manoj) : **3** tuples, Suresh une seule fois |\n| ∏<sub>ID, Name, Balance</sub>(Customer) **∪** ∏<sub>ID, Name, Salary</sub>(Employee) | (1, Raju, 10000), (2, Suresh, 20000), (2, Suresh, 8000), (3, Manoj, 9000) : **4** tuples (20000 ≠ 8000, donc les deux Suresh sont différents) |\n| ∏<sub>ID, Name</sub>(Customer) **∩** ∏<sub>ID, Name</sub>(Employee) | (2, Suresh) |\n| ∏<sub>ID, Name, Balance</sub>(Customer) **∩** ∏<sub>ID, Name, Salary</sub>(Employee) | **vide** : aucun tuple identique sur les 3 colonnes |\n| ∏<sub>ID, Name</sub>(Customer) **−** ∏<sub>ID, Name</sub>(Employee) | (1, Raju) |\n| ∏<sub>ID, Name, Balance</sub>(Customer) **−** ∏<sub>ID, Name, Salary</sub>(Employee) | (1, Raju, 10000), (2, Suresh, 20000) : **tout Customer**, rien n'est identique |\n| ∏<sub>ID, Name</sub>(Employee) **−** ∏<sub>ID, Name</sub>(Customer) | (3, Manoj) |\n| ∏<sub>ID, Name, **Salary**</sub>(Employee) **−** ∏<sub>ID, Name, **Balance**</sub>(Customer) | (2, Suresh, 8000), (3, Manoj, 9000) |\n\n> **Erreur dans la slide (Algebra‑4 du Minus) :** elle écrit\n> ∏<sub>ID, Name, Balance</sub>(**Employee**) − ∏<sub>ID, Name,\n> Salary</sub>(**Customer**). Employee n'a **pas** de Balance et Customer\n> **pas** de Salary : l'expression est **invalide**. La version corrigée est\n> la dernière ligne du tableau. Le nom des colonnes du résultat est celui de\n> la relation **de gauche**.\n\n## 6. Division Operator ÷\n\n| | |\n|---|---|\n| **Symbol** | **÷** |\n| **Notation** | **R1 ÷ R2** ou **Algebra1 ÷ Algebra2** |\n| **Condition** | les attributs de R2 sont un **sous-ensemble strict** (proper subset) des attributs de R1 |\n| **Attributs du résultat** | **attributs de R1 − attributs de R2** |\n| **Tuples du résultat** | les valeurs de R1 associées à **TOUS** les tuples de R2 |\n\n> **Le mot-clé : « all ».** Dès qu'une question dit « **dans tous les** »,\n> « **toutes les** », « **all** » → **division**.\n\n```diagram\n{\n  \"title\": \"Student ÷ Subject : schéma {Name, Subject} − {Subject} = {Name}. Seuls Rohit et Suresh ont les TROIS matières.\",\n  \"nodes\": [\n    { \"id\": \"s\", \"x\": 90, \"y\": 30, \"shape\": \"table\", \"size\": 11, \"label\": \"Student\", \"rows\": [[\"Name\",\"Subject\"],[\"Raj\",\"DBMS\"],[\"Raj\",\"DS\"],[\"Meet\",\"DS\"],[\"Meet\",\"DF\"],[\"Rohit\",\"DBMS\"],[\"Rohit\",\"DS\"],[\"Rohit\",\"DF\"],[\"Suresh\",\"DBMS\"],[\"Suresh\",\"DF\"],[\"Suresh\",\"DS\"]], \"mark\": [5,6,7,8,9,10], \"cols\": [60,60] },\n    { \"id\": \"j\", \"x\": 300, \"y\": 30, \"shape\": \"table\", \"size\": 11, \"label\": \"Subject\", \"rows\": [[\"Subject\"],[\"DBMS\"],[\"DS\"],[\"DF\"]], \"cols\": [70] },\n    { \"id\": \"o\", \"x\": 520, \"y\": 30, \"shape\": \"table\", \"size\": 11, \"label\": \"Student ÷ Subject\", \"rows\": [[\"Name\"],[\"Rohit\"],[\"Suresh\"]], \"cols\": [140] },\n    { \"id\": \"n\", \"x\": 420, \"y\": 230, \"w\": 300, \"shape\": \"note\", \"tone\": \"amber\", \"size\": 11, \"label\": \"Raj : DBMS, DS (manque DF)\\nMeet : DS, DF (manque DBMS)\\n→ exclus\" }\n  ],\n  \"edges\": []\n}\n```\n\n**Exemple A ÷ B (Sno, PNo)** : A = {S1 : P1 P2 P3 P4 ; S2 : P1 P2 ; S3 : P2 ;\nS4 : P2 P4 ; S5 : P4}.\n\n| Diviseur | Contenu | A ÷ B | Pourquoi |\n|---|---|---|---|\n| B1 | {P2} | **S1, S2, S3, S4** | tous ceux qui ont P2 |\n| B2 | {P2, P4} | **S1, S4** | P2 **et** P4 |\n| B3 | {P1, P2, P4} | **S1** | seul S1 a les trois |\n| B4 | {P2, P5} | **vide** | personne n'a P5 |\n\n**Exemple « technologies »** : *List the name of students doing a project in\nall technologies.*\n\n**∏<sub>Name, Technology</sub>(Student) ÷ ∏<sub>Technology</sub>(Project)** →\n**Meet** (seul à avoir .NET, PHP, iPhone **et** Android ; Suresh n'a pas PHP).\n\n> On **projette avant** de diviser : Student contient aussi RNo et Project\n> contient TID. Sans projection, les attributs de Project ne seraient pas un\n> sous-ensemble de ceux de Student.\n\n## 7. Rename Operator ρ\n\n| | |\n|---|---|\n| **Symbol** | **ρ** (rho) |\n| **Operation** | renomme la **relation de sortie** et/ou ses **attributs** ; la relation **d'origine n'est pas modifiée** |\n\n| Forme | Effet | Exemple (slides) |\n|---|---|---|\n| **ρ<sub>x</sub>(E)** | renomme la **relation** E en x | **ρ<sub>Person</sub>(Student)** |\n| **ρ<sub>A1, …, An</sub>(E)** | renomme les **attributs** | **ρ<sub>(RollNo, StudentName, SPI)</sub>(Student)** |\n| **ρ<sub>x(A1, …, An)</sub>(E)** | renomme **les deux** | **ρ<sub>Person(RollNo, StudentName)</sub>(∏<sub>RNo, Name</sub>(Student))** |\n| **ρ<sub>new / old</sub>(E)** | renomme **un seul** attribut | **ρ<sub>StudentName / Name</sub>(Student)** |\n\nÉquivalent SQL : **`AS`** (`SELECT Name AS StudentName FROM Student AS\nPerson`).\n\n### Exemple clé : le maximum sans fonction d'agrégat\n\n*Find out maximum CPI from student table* (CPI = 8, 9, 7). Idée : un CPI est\nle **maximum** s'il n'est **plus petit qu'aucun** autre. On compare la table\n**à elle-même**, d'où le besoin de **ρ** (deux copies A et B).\n\n```flowchart\n{\n  \"title\": \"Maximum CPI en 4 étapes : on retire de tous les CPI ceux qui sont plus petits qu'un autre.\",\n  \"nodes\": [\n    { \"id\": \"s1\", \"kind\": \"process\", \"label\": \"Step 1 : ρA(Student) × ρB(Student)\\n3 × 3 = 9 paires\" },\n    { \"id\": \"s2\", \"kind\": \"process\", \"label\": \"Step 2 : σ A.CPI < B.CPI\\n(8<9), (7<8), (7<9)\" },\n    { \"id\": \"s3\", \"kind\": \"process\", \"label\": \"Step 3 : ∏ A.CPI\\n→ {8, 7} : ceux qui ne sont PAS le max\" },\n    { \"id\": \"s4\", \"kind\": \"process\", \"label\": \"Step 4 : ∏ CPI(Student) − Step 3\\n{8, 9, 7} − {8, 7}\" },\n    { \"id\": \"e\", \"kind\": \"end\", \"label\": \"Résultat : 9\" }\n  ],\n  \"edges\": [ { \"from\": \"s1\", \"to\": \"s2\" }, { \"from\": \"s2\", \"to\": \"s3\" }, { \"from\": \"s3\", \"to\": \"s4\" }, { \"from\": \"s4\", \"to\": \"e\" } ]\n}\n```\n\n**Expression complète :** **∏<sub>CPI</sub>(Student) − ∏<sub>A.CPI</sub>(σ<sub>A.CPI\n< B.CPI</sub>(ρ<sub>A</sub>(Student) × ρ<sub>B</sub>(Student)))**\n\n> **Variante :** pour le **minimum**, on garde les CPI qui ne sont **plus\n> grands** qu'aucun autre : même expression avec **A.CPI > B.CPI**.\n\n## 8. Aggregate Functions 𝒢\n\n| | |\n|---|---|\n| **Symbol** | **𝒢** (aussi écrit **g**, ou **γ** dans d'autres livres) |\n| **Notation** | **𝒢<sub>fonction(colonne), fonction(colonne), …</sub>(Relation)** |\n| **Operation** | prend **plusieurs valeurs** en entrée et renvoie **une seule valeur** |\n\n| Fonction | Renvoie |\n|---|---|\n| **sum** | la **somme** des valeurs d'une colonne |\n| **max** | la valeur **maximale** |\n| **min** | la valeur **minimale** |\n| **avg** | la **moyenne** |\n| **count** | le **nombre** de valeurs |\n\nSur Student (9 étudiants, CPI = 9, 8, 7, 8, 8, 7, 9, 8, 9) :\n\n| Question | Algèbre | Résultat |\n|---|---|---|\n| somme des CPI | **𝒢<sub>sum(CPI)</sub>(Student)** | **73** |\n| CPI max et min | **𝒢<sub>max(CPI), min(CPI)</sub>(Student)** | **9** et **7** |\n| nombre d'étudiants | **𝒢<sub>count(Rno)</sub>(Student)** | **9** |\n| moyenne des CPI | **𝒢<sub>avg(CPI)</sub>(Student)** | 73 / 9 ≈ **8.11** |\n\nÉquivalent SQL : `SELECT SUM(CPI), MAX(CPI), MIN(CPI), AVG(CPI), COUNT(Rno)\nFROM Student;`\n\n## 9. Exercice de synthèse : Employee / Works / Company / Managers\n\nSchéma : **Employee** (person-name, street, **city**), **Works** (person-name,\ncompany-name, salary), **Company** (company-name, **city**), **Managers**\n(person-name, manager-name).\n\n```diagram\n{\n  \"title\": \"Les 4 relations. Attention : 'city' existe dans Employee (ville où il habite) ET dans Company (ville de l'entreprise).\",\n  \"nodes\": [\n    { \"id\": \"e\", \"x\": 150, \"y\": 50, \"w\": 260, \"label\": \"Employee (person-name, street, city)\", \"tone\": \"sky\", \"filled\": true, \"size\": 11 },\n    { \"id\": \"w\", \"x\": 560, \"y\": 50, \"w\": 280, \"label\": \"Works (person-name, company-name, salary)\", \"tone\": \"amber\", \"filled\": true, \"size\": 11 },\n    { \"id\": \"c\", \"x\": 560, \"y\": 200, \"w\": 230, \"label\": \"Company (company-name, city)\", \"tone\": \"emerald\", \"filled\": true, \"size\": 11 },\n    { \"id\": \"m\", \"x\": 150, \"y\": 200, \"w\": 260, \"label\": \"Managers (person-name, manager-name)\", \"tone\": \"violet\", \"filled\": true, \"size\": 11 }\n  ],\n  \"edges\": [\n    { \"from\": \"e\", \"to\": \"w\", \"arrow\": \"none\", \"label\": \"person-name\" },\n    { \"from\": \"w\", \"to\": \"c\", \"arrow\": \"none\", \"label\": \"company-name\" },\n    { \"from\": \"e\", \"to\": \"m\", \"arrow\": \"none\", \"label\": \"person-name\" },\n    { \"from\": \"e\", \"to\": \"c\", \"arrow\": \"none\", \"dashed\": true, \"label\": \"city !\" }\n  ]\n}\n```\n\n| # | Question | Algèbre (corrigé proposé) |\n|---|---|---|\n| 1 | noms des employés qui travaillent pour **« TCS »** | **∏<sub>person-name</sub>(σ<sub>company-name='TCS'</sub>(Works))** |\n| 2 | noms et **villes** des employés de **« Infosys »** | **∏<sub>person-name, city</sub>(σ<sub>company-name='Infosys'</sub>(Employee ⋈ Works))** |\n| 3 | noms, rue et ville des employés de **« ITC »** gagnant **plus de 10 000** | **∏<sub>person-name, street, city</sub>(σ<sub>company-name='ITC' ∧ salary>10000</sub>(Employee ⋈ Works))** |\n| 4 | employés qui **habitent dans la même ville** que leur entreprise | **∏<sub>person-name</sub>(Employee ⋈ Works ⋈ Company)** : la natural join égalise **city** automatiquement |\n| 5 | employés de **« TCS »** gagnant **plus de 25 000 et moins de 40 000** | **∏<sub>person-name</sub>(σ<sub>company-name='TCS' ∧ salary>25000 ∧ salary<40000</sub>(Works))** |\n| 6 | employés dont le manager est **« Ajay Patel »** et le salaire **> 50 000** | **∏<sub>person-name</sub>(σ<sub>manager-name='Ajay Patel' ∧ salary>50000</sub>(Works ⋈ Managers))** |\n| 7 | nom, rue, ville, entreprise, salaire et manager des employés **habitant à « Rajkot »** et **travaillant à « Ahmedabad »** | **∏<sub>person-name, street, city, company-name, salary, manager-name</sub>(σ<sub>city='Rajkot' ∧ ccity='Ahmedabad'</sub>(Employee ⋈ Works ⋈ Managers ⋈ ρ<sub>(company-name, ccity)</sub>(Company)))** |\n| 8 | salaire **max, min et moyen** | **𝒢<sub>max(salary), min(salary), avg(salary)</sub>(Works)** |\n| 9 | **nombre total** d'employés | **𝒢<sub>count(person-name)</sub>(Employee)** |\n\n> **Le piège « city » (n° 4 et 7) :** Employee.city et Company.city portent\n> le **même nom**. Une natural join les rend **égales** :\n> - n° 4 : c'est **exactement** ce qu'on veut (même ville) ;\n> - n° 7 : c'est **faux** (Rajkot ≠ Ahmedabad, il ne resterait aucune ligne).\n>   On **renomme** d'abord la ville de Company avec **ρ** pour casser\n>   l'égalité.\n\n---\n\n## Pièges d'exam\n\n- **×** : tuples **multipliés** (n1 × n2), attributs **additionnés** ; aucune\n  condition, lignes incohérentes incluses.\n- **⋈** = × + garder les égalités sur l'attribut commun + supprimer la\n  colonne doublon ; **pas d'attribut commun = pas de natural join**.\n- Une natural join égalise **tous** les attributs de même nom (Did !).\n- Outer join : les lignes sans correspondance reçoivent **NULL** ;\n  **left** = tout le gauche, **right** = tout le droit, **full** = tout.\n- R1 ⟕ R2 ≡ R2 ⟖ R1.\n- Requête multi-tables : **joindre → σ → ∏**.\n- **∪ ∩ −** : **union compatible** (même nombre de colonnes, mêmes types) ;\n  sinon **projeter** d'abord. Les **noms** de colonnes peuvent différer.\n- **∪ et ∩ commutatifs**, **− pas** (Customer − Employee ≠ Employee −\n  Customer).\n- Deux tuples sont égaux seulement si **toutes** leurs valeurs le sont :\n  (2, Suresh, 20000) ≠ (2, Suresh, 8000).\n- **∪ supprime les doublons** (Suresh une seule fois).\n- **÷** = « **pour tous / all** » ; attributs du résultat = R1 − R2 ;\n  projeter avant de diviser.\n- **ρ** ne modifie **pas** la relation d'origine ; indispensable pour\n  comparer une table **à elle-même** (max sans agrégat).\n- **𝒢** : sum, max, min, avg, count → **une valeur** par fonction.\n- Natural join et attributs **homonymes** (city !) : renommer avec ρ si\n  l'égalité n'est pas voulue.\n\n## À retenir\n\n- R1 × R2 : attributs R1 + R2, tuples R1 × R2 ; `Relation.attribut` pour\n  lever l'ambiguïté.\n- R1 ⋈ R2 : 3 étapes (×, filtre, colonne doublon).\n- ⟕ ⟖ ⟗ : NULL pour les lignes sans correspondance.\n- Forme type : **∏<sub>colonnes</sub>(σ<sub>condition</sub>(T1 ⋈ T2 ⋈ …))**.\n- ∪ (UNION), ∩ (INTERSECT), − (EXCEPT) : union compatible.\n- R1 ÷ R2 : « associé à tous les tuples de R2 ».\n- ρ<sub>x(A1…An)</sub>(E) : renommer ; max = ∏<sub>CPI</sub>(S) −\n  ∏<sub>A.CPI</sub>(σ<sub>A.CPI<B.CPI</sub>(ρ<sub>A</sub>(S) × ρ<sub>B</sub>(S))).\n- 𝒢<sub>sum/max/min/avg/count(col)</sub>(R).\n"
   },
   {
     "name": "Quiz algèbre relationnelle (11/11)",
@@ -45700,6 +46197,2015 @@
       }
     ],
     "lesson": "# Database Design — Quiz du 11/11 · Algèbre relationnelle (notation)\n\nFiche de révision pour le **quiz du 11 novembre** : la **notation de\nl'algèbre relationnelle** vue en **Lectures 13 à 15** (semaines 7, 9 et 10),\net sa **correspondance avec SQL**. Les leçons des semaines 7, 9 et 10\ndétaillent chaque opération ; ici, tout est réuni pour **écrire vite et sans\nerreur** une expression à partir d'une phrase.\n\n> **En bref.** Une requête se lit **de l'intérieur vers l'extérieur** :\n> **joindre** les tables (⋈), **filtrer** les lignes (σ), **garder** les\n> colonnes (∏). Forme type : **∏<sub>colonnes</sub>(σ<sub>condition</sub>(T1\n> ⋈ T2))**. En SQL : `SELECT colonnes FROM T1 NATURAL JOIN T2 WHERE\n> condition`.\n\n**Méthode :**\n\n1. Faire ce quiz une première fois à froid : **Toutes** puis **Aléatoire**.\n2. Pour chaque erreur, relire la ligne correspondante du **tableau des\n   opérations** ci-dessous, puis la leçon de la semaine.\n3. **Réécrire à la main** les 26 exercices de la Week 9 et les 6 de la Week\n   10 sans regarder le corrigé.\n\n---\n\n## 1. Toutes les opérations\n\n| Opération | Symbole | Notation | Ce qu'elle fait | Résultat |\n|---|---|---|---|---|\n| **Selection** | **σ** | σ<sub>condition</sub>(R) | garde les **lignes** qui vérifient la condition | mêmes colonnes, **≤** lignes |\n| **Projection** | **∏** (π) | ∏<sub>A, B</sub>(R) | garde les **colonnes** listées, **supprime les doublons** | ≤ colonnes, **≤** lignes |\n| **Cross product** | **×** | R1 × R2 | chaque tuple de R1 avec chaque tuple de R2 | colonnes **R1 + R2**, lignes **R1 × R2** |\n| **Natural / inner join** | **⋈** | R1 ⋈ R2 | × puis garde les lignes où les **attributs communs sont égaux**, puis supprime la colonne en double | il faut **un attribut commun** |\n| **Left outer join** | **⟕** | R1 ⟕ R2 | join + **toutes les lignes de R1** (NULL à droite) | |\n| **Right outer join** | **⟖** | R1 ⟖ R2 | join + **toutes les lignes de R2** (NULL à gauche) | |\n| **Full outer join** | **⟗** | R1 ⟗ R2 | join + toutes les lignes **des deux** | |\n| **Union** | **∪** | R1 ∪ R2 | lignes de R1 **ou** de R2 (annoncé, Lecture 14) | |\n| **Intersection** | **∩** | R1 ∩ R2 | lignes de R1 **et** de R2 (annoncé) | |\n| **Set difference** | **−** | R1 − R2 | lignes de R1 **pas** dans R2 (« minus », annoncé) | |\n| **Division** | **÷** | R1 ÷ R2 | divise une relation par une autre (annoncé) | |\n| **Rename** | **ρ** | ρ<sub>nouveau</sub>(R) | renomme une colonne ou une table (annoncé) | |\n\n**Opérateurs dans une condition σ** : **=, <> (≠), <, >, <=, >=**, et les\nconnecteurs **∧ (AND)**, **∨ (OR)**, **NOT**.\n\n## 2. Algèbre ↔ SQL\n\n| Algèbre relationnelle | SQL |\n|---|---|\n| σ<sub>Branch='CE'</sub>(Student) | `SELECT * FROM Student WHERE Branch = 'CE';` |\n| ∏<sub>Name, SPI</sub>(Student) | `SELECT DISTINCT Name, SPI FROM Student;` |\n| ∏<sub>Name</sub>(σ<sub>SPI>8</sub>(Student)) | `SELECT DISTINCT Name FROM Student WHERE SPI > 8;` |\n| σ<sub>(Dept='HR' ∨ Dept='Admin') ∧ Salary>15000</sub>(Employee) | `… WHERE (Dept = 'HR' OR Dept = 'Admin') AND Salary > 15000;` |\n| Student × Result | `SELECT * FROM Student CROSS JOIN Result;` (ou `FROM Student, Result`) |\n| Student ⋈ Result | `SELECT * FROM Student NATURAL JOIN Result;` |\n| Student ⟕ Result | `SELECT * FROM Student NATURAL LEFT JOIN Result;` |\n| Student ⟖ Result | `… RIGHT JOIN …` |\n| Student ⟗ Result | `… FULL OUTER JOIN …` |\n\n```diagram\n{\n  \"title\": \"Le piège du mot SELECT : en SQL il choisit les COLONNES (= ∏) ; c'est le WHERE qui choisit les LIGNES (= σ).\",\n  \"nodes\": [\n    { \"id\": \"q\", \"x\": 330, \"y\": 30, \"w\": 560, \"h\": 40, \"label\": \"SELECT Name, Branch   FROM Student NATURAL JOIN Academic   WHERE SPI > 8\", \"tone\": \"neutral\", \"filled\": true, \"size\": 12 },\n    { \"id\": \"p\", \"x\": 120, \"y\": 120, \"w\": 150, \"h\": 50, \"label\": \"∏ Name, Branch\", \"tone\": \"sky\", \"filled\": true, \"bold\": true },\n    { \"id\": \"j\", \"x\": 330, \"y\": 120, \"w\": 190, \"h\": 50, \"label\": \"Student ⋈ Academic\", \"tone\": \"amber\", \"filled\": true, \"bold\": true },\n    { \"id\": \"s\", \"x\": 540, \"y\": 120, \"w\": 150, \"h\": 50, \"label\": \"σ SPI>8\", \"tone\": \"rose\", \"filled\": true, \"bold\": true },\n    { \"id\": \"r\", \"x\": 330, \"y\": 210, \"w\": 520, \"h\": 40, \"label\": \"∏ Name, Branch ( σ SPI>8 ( Student ⋈ Academic ) )\", \"tone\": \"emerald\", \"filled\": true, \"bold\": true }\n  ],\n  \"edges\": [\n    { \"from\": \"q\", \"to\": \"p\", \"label\": \"SELECT\" }, { \"from\": \"q\", \"to\": \"j\", \"label\": \"FROM\" }, { \"from\": \"q\", \"to\": \"s\", \"label\": \"WHERE\" },\n    { \"from\": \"p\", \"to\": \"r\" }, { \"from\": \"j\", \"to\": \"r\" }, { \"from\": \"s\", \"to\": \"r\" }\n  ]\n}\n```\n\n## 3. Traduire une phrase\n\n| Mot de l'énoncé | Traduction |\n|---|---|\n| « Display **the detail of** … » | **toutes les colonnes** → **pas de ∏** |\n| « Display **Name and SPI** of … » | **∏<sub>Name, SPI</sub>** |\n| « … **whose / having / belongs to** … » | une condition **σ** |\n| « … **and** … » entre deux conditions sur des colonnes **différentes** | **∧** |\n| « all **'Admin' and 'HR'** employees » (une même colonne, deux valeurs) | **∨** (personne n'est dans les deux) |\n| « **either** X **or** Y » | **∨** |\n| « **more than** 8 » / « **less than** 8 » | **> 8** / **< 8** |\n| « **between** 6 and 9 » | **≥ 6 ∧ ≤ 9** (corrigé du cours) |\n| « with their **department name** » (colonne d'une autre table) | **⋈** avec la table qui la contient |\n\n```flowchart\n{\n  \"title\": \"De la phrase à l'expression, de l'intérieur vers l'extérieur.\",\n  \"nodes\": [\n    { \"id\": \"s\", \"kind\": \"start\", \"label\": \"Phrase\" },\n    { \"id\": \"a\", \"kind\": \"process\", \"label\": \"Tables nécessaires ? (colonnes + condition)\" },\n    { \"id\": \"d\", \"kind\": \"decision\", \"label\": \"Plusieurs tables ?\" },\n    { \"id\": \"j\", \"kind\": \"process\", \"label\": \"T1 ⋈ T2 ⋈ … (attributs communs)\" },\n    { \"id\": \"c\", \"kind\": \"process\", \"label\": \"σ condition ( … )\" },\n    { \"id\": \"d2\", \"kind\": \"decision\", \"label\": \"Toutes les colonnes ?\" },\n    { \"id\": \"p\", \"kind\": \"process\", \"label\": \"∏ colonnes ( … )\" },\n    { \"id\": \"e\", \"kind\": \"end\", \"label\": \"Expression\" }\n  ],\n  \"edges\": [\n    { \"from\": \"s\", \"to\": \"a\" }, { \"from\": \"a\", \"to\": \"d\" },\n    { \"from\": \"d\", \"to\": \"j\", \"branch\": \"yes\" }, { \"from\": \"d\", \"to\": \"c\", \"branch\": \"no\" },\n    { \"from\": \"j\", \"to\": \"c\" }, { \"from\": \"c\", \"to\": \"d2\" },\n    { \"from\": \"d2\", \"to\": \"e\", \"branch\": \"yes\" }, { \"from\": \"d2\", \"to\": \"p\", \"branch\": \"no\" },\n    { \"from\": \"p\", \"to\": \"e\" }\n  ]\n}\n```\n\n## 4. Compter les lignes et les colonnes\n\n| Expression | Colonnes | Lignes |\n|---|---|---|\n| σ<sub>c</sub>(R) | = colonnes de R | **≤** lignes de R |\n| ∏<sub>liste</sub>(R) | = taille de la liste | **≤** lignes de R ; **=** si la liste contient une **clé** |\n| R1 × R2 | **c1 + c2** | **n1 × n2** |\n| R1 ⋈ R2 (1 attribut commun) | **c1 + c2 − 1** | ≤ n1 × n2 (les paires cohérentes) |\n| R1 ⟕ R2 | c1 + c2 − 1 | ≥ lignes de R1 ⋈ R2 ; **toutes** les lignes de R1 y sont |\n\nExemple : Student (3 colonnes, 4 lignes) × Result (2 colonnes, 3 lignes) →\n**5 colonnes, 12 lignes**.\n\n## 5. Les propriétés\n\n| Propriété | Vrai ? |\n|---|---|\n| σ<sub>c1</sub>(σ<sub>c2</sub>(R)) = σ<sub>c2</sub>(σ<sub>c1</sub>(R)) | ✅ σ est **commutatif** |\n| σ<sub>c1</sub>(σ<sub>c2</sub>(R)) = σ<sub>c1 ∧ c2</sub>(R) | ✅ **cascade** de σ |\n| ∏<sub>A</sub>(∏<sub>A, B</sub>(R)) = ∏<sub>A</sub>(R) | ✅ (la liste intérieure contient A) |\n| ∏<sub>A, B</sub>(∏<sub>A</sub>(R)) | ❌ impossible : B a disparu — **∏ n'est pas commutatif** |\n| R1 ⟕ R2 = R2 ⟖ R1 | ✅ (mêmes lignes) |\n| R1 ⟗ R2 = R2 ⟗ R1 | ✅ |\n| L'algèbre relationnelle est **procédurale**, SQL **non procédural** | ✅ |\n\n## 6. Entraînement complet sur un jeu de données\n\n| Rno | Sname | City |\n|---|---|---|\n| 1 | Ana | Seoul |\n| 2 | Ben | Incheon |\n| 3 | Cho | Seoul |\n\n| Rno | SPI | Backlog |\n|---|---|---|\n| 1 | 9 | 0 |\n| 2 | 7 | 2 |\n| 4 | 8 | 0 |\n\n*Student (gauche) et Academic (droite), attribut commun **Rno**.*\n\n| Requête | Expression | Résultat |\n|---|---|---|\n| étudiants de Seoul | σ<sub>City='Seoul'</sub>(Student) | Ana, Cho |\n| noms et SPI (avec la jointure) | ∏<sub>Sname, SPI</sub>(Student ⋈ Academic) | Ana 9, Ben 7 |\n| noms des étudiants sans backlog | ∏<sub>Sname</sub>(σ<sub>Backlog=0</sub>(Student ⋈ Academic)) | Ana |\n| tous les étudiants avec leur SPI s'il existe | ∏<sub>Sname, SPI</sub>(Student ⟕ Academic) | Ana 9, Ben 7, **Cho NULL** |\n| tous les résultats avec le nom s'il existe | ∏<sub>Rno, Sname, SPI</sub>(Student ⟖ Academic) | 1 Ana 9, 2 Ben 7, **4 NULL 8** |\n| Student × Academic | — | **3 × 3 = 9** lignes, **3 + 3 = 6** colonnes |\n| Student ⋈ Academic | — | **2** lignes (Rno 1 et 2), **5** colonnes |\n| Student ⟗ Academic | — | **4** lignes (1, 2, 3, 4) |\n\n---\n\n## Pièges classiques du quiz\n\n| Affirmation | Vrai / Faux |\n|---|---|\n| σ choisit des colonnes | **Faux** : des lignes (∏ choisit les colonnes) |\n| ∏ peut renvoyer moins de lignes que la relation | **Vrai** : il supprime les doublons |\n| Le SELECT de SQL correspond à σ | **Faux** : à ∏ ; σ ↔ WHERE |\n| R1 × R2 a n1 + n2 lignes | **Faux** : n1 × n2 |\n| Une natural join est possible sans attribut commun | **Faux** |\n| Dans R1 ⟕ R2, les lignes de R2 sans correspondance sont gardées | **Faux** : celles de **R1** |\n| « Admin and HR employees » se traduit avec ∧ | **Faux** : ∨ |\n| ∏<sub>Name</sub>(σ<sub>SPI>8</sub>(Student)) = σ<sub>SPI>8</sub>(∏<sub>Name</sub>(Student)) | **Faux** : après ∏<sub>Name</sub>, SPI n'existe plus |\n| (A ∨ B) ∧ C = A ∨ (B ∧ C) | **Faux** : mettre les parenthèses |\n| La full outer join dépend de l'ordre des tables | **Faux** |\n"
+  },
+  {
+    "name": "Week 11",
+    "key": "school-db-w11",
+    "color": "violet",
+    "parent": "school-db",
+    "questions": [],
+    "exercises": [
+      {
+        "type": "mcq",
+        "prompt": "Which company initially developed SQL?",
+        "choices": [
+          "MySQL AB",
+          "IBM",
+          "Microsoft",
+          "Oracle"
+        ],
+        "correct": 1,
+        "explanation": "SQL a été développé par IBM ; il se prononce « sequel »."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which statement about SQL is TRUE?",
+        "choices": [
+          "Every SQL statement must be written in uppercase",
+          "SQL is a procedural language",
+          "SQL only works with MySQL",
+          "SQL statements are not case-sensitive"
+        ],
+        "correct": 3,
+        "explanation": "SELECT et select sont équivalents ; SQL est déclaratif."
+      },
+      {
+        "type": "matching",
+        "prompt": "Match each SQL command family with its meaning.",
+        "pairs": [
+          [
+            "DDL",
+            "Data Definition Language"
+          ],
+          [
+            "DML",
+            "Data Manipulation Language"
+          ],
+          [
+            "DCL",
+            "Data Control Language"
+          ],
+          [
+            "TCL",
+            "Transaction Control Language"
+          ]
+        ],
+        "explanation": "Les 4 familles de la slide."
+      },
+      {
+        "type": "matching",
+        "prompt": "Match each command with its family.",
+        "pairs": [
+          [
+            "CREATE",
+            "DDL"
+          ],
+          [
+            "INSERT INTO",
+            "DML"
+          ],
+          [
+            "GRANT",
+            "DCL"
+          ],
+          [
+            "COMMIT",
+            "TCL"
+          ]
+        ],
+        "explanation": "Structure / données / droits / transactions."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which of these is a DML command?",
+        "choices": [
+          "CREATE",
+          "ROLLBACK",
+          "GRANT",
+          "SELECT"
+        ],
+        "correct": 3,
+        "explanation": "DML : SELECT, INSERT, UPDATE, DELETE."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which command belongs to DDL, not DML?",
+        "choices": [
+          "DELETE",
+          "UPDATE",
+          "INSERT INTO",
+          "TRUNCATE"
+        ],
+        "correct": 3,
+        "explanation": "TRUNCATE change la table entière : DDL."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What does 'all DDL commands are auto-committed' mean?",
+        "choices": [
+          "Their changes are saved permanently in the database immediately",
+          "They only run at night",
+          "They must be followed by COMMIT",
+          "They can always be rolled back"
+        ],
+        "correct": 0,
+        "explanation": "Pas de ROLLBACK possible sur du DDL."
+      },
+      {
+        "type": "type_answer",
+        "prompt": "Write the command that switches the current database to mydatabase.",
+        "accept": [
+          "USE mydatabase;",
+          "USE mydatabase"
+        ],
+        "placeholder": "SQL command",
+        "explanation": "USE databasename;"
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which data type stores a FIXED-length string?",
+        "choices": [
+          "VARCHAR",
+          "CHAR",
+          "ENUM",
+          "TEXT"
+        ],
+        "correct": 1,
+        "explanation": "CHAR = fixe ; VARCHAR = variable (la slide se trompe sur VARCHAR)."
+      },
+      {
+        "type": "mcq",
+        "prompt": "How many bytes does an INT take in MySQL?",
+        "choices": [
+          "4",
+          "1",
+          "8",
+          "2"
+        ],
+        "correct": 0,
+        "explanation": "TINYINT 1, SMALLINT 2, MEDIUMINT 3, INT 4, BIGINT 8."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What is the range of a signed TINYINT?",
+        "choices": [
+          "-255 to 255",
+          "-128 to 127",
+          "0 to 127",
+          "-32,768 to 32,767"
+        ],
+        "correct": 1,
+        "explanation": "1 octet ; 0 à 255 en unsigned."
+      },
+      {
+        "type": "matching",
+        "prompt": "Match each date/time type with its format.",
+        "pairs": [
+          [
+            "DATE",
+            "YYYY-MM-DD"
+          ],
+          [
+            "DATETIME",
+            "YYYY-MM-DD HH:MM:SS"
+          ],
+          [
+            "TIME",
+            "HH:MM:SS"
+          ],
+          [
+            "TIMESTAMP",
+            "YYYYMMDDHHMMSS"
+          ]
+        ],
+        "explanation": "Slide « SQL Data Types »."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What is the difference between ENUM and SET?",
+        "choices": [
+          "ENUM holds numbers, SET holds text",
+          "They are identical",
+          "ENUM holds one value from a list; SET can hold several values from a list",
+          "SET holds one value, ENUM several"
+        ],
+        "correct": 2,
+        "explanation": "« Like ENUM except that each column can have more than one of several possible values »."
+      },
+      {
+        "type": "mcq",
+        "prompt": "salary DECIMAL(7,0) DEFAULT 3500.00. What is stored when no salary is given?",
+        "choices": [
+          "3500.00",
+          "NULL",
+          "0",
+          "3500"
+        ],
+        "correct": 3,
+        "explanation": "0 décimale : 3500."
+      },
+      {
+        "type": "matching",
+        "prompt": "Match each constraint with its role.",
+        "pairs": [
+          [
+            "PRIMARY KEY",
+            "uniquely identifies each row"
+          ],
+          [
+            "FOREIGN KEY",
+            "links two tables"
+          ],
+          [
+            "NOT NULL",
+            "forbids NULL values"
+          ],
+          [
+            "UNIQUE",
+            "all values are different"
+          ],
+          [
+            "CHECK",
+            "values must satisfy a condition"
+          ],
+          [
+            "DEFAULT",
+            "value used when none is given"
+          ]
+        ],
+        "explanation": "Les 6 constraints de la Lecture 17."
+      },
+      {
+        "type": "mcq",
+        "prompt": "A PRIMARY KEY automatically applies which two constraints?",
+        "choices": [
+          "FOREIGN KEY and UNIQUE",
+          "NOT NULL and DEFAULT",
+          "UNIQUE and CHECK",
+          "NOT NULL and UNIQUE"
+        ],
+        "correct": 3,
+        "explanation": "Entity integrity."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What does NULL represent?",
+        "choices": [
+          "Zero",
+          "No data at all, the same as a blank",
+          "Unknown data",
+          "An empty string"
+        ],
+        "correct": 2,
+        "explanation": "« A NULL is not the same as no data, rather it represents unknown data »."
+      },
+      {
+        "type": "mcq",
+        "prompt": "A composite primary key (ID, NAME) must be declared:",
+        "choices": [
+          "With UNIQUE only",
+          "At table level: PRIMARY KEY (ID, NAME)",
+          "At column level on ID only",
+          "With two PRIMARY KEY keywords on each column"
+        ],
+        "correct": 1,
+        "explanation": "Plusieurs colonnes = contrainte de niveau table."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which statement adds a primary key to an existing table department?",
+        "choices": [
+          "UPDATE department SET PRIMARY KEY = dept_id;",
+          "CREATE PRIMARY KEY ON department (dept_id);",
+          "ALTER TABLE department MODIFY PRIMARY KEY dept_id;",
+          "ALTER TABLE department ADD PRIMARY KEY (dept_id);"
+        ],
+        "correct": 3,
+        "explanation": "ALTER TABLE … ADD PRIMARY KEY (col);"
+      },
+      {
+        "type": "type_answer",
+        "prompt": "Write the statement that removes the primary key of table DEPARTMENT.",
+        "accept": [
+          "ALTER TABLE DEPARTMENT DROP PRIMARY KEY;",
+          "ALTER TABLE DEPARTMENT DROP PRIMARY KEY"
+        ],
+        "placeholder": "SQL command",
+        "explanation": "Pas besoin de nom : une table n'a qu'une PK."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which statement removes the NOT NULL constraint from dept_name?",
+        "choices": [
+          "ALTER TABLE department DELETE dept_name NOT NULL;",
+          "ALTER TABLE department DROP NOT NULL;",
+          "ALTER TABLE department MODIFY dept_name varchar(20) NULL;",
+          "UPDATE department SET dept_name = NULL;"
+        ],
+        "correct": 2,
+        "explanation": "On redéfinit la colonne avec NULL."
+      },
+      {
+        "type": "mcq",
+        "prompt": "ALTER TABLE CUSTOMERS ADD CONSTRAINT myUniqueConstraint UNIQUE(AGE, SALARY); How is it removed in MySQL?",
+        "choices": [
+          "ALTER TABLE CUSTOMERS DROP INDEX myUniqueConstraint;",
+          "ALTER TABLE CUSTOMERS DROP AGE, SALARY;",
+          "DELETE CONSTRAINT myUniqueConstraint;",
+          "ALTER TABLE CUSTOMERS DROP UNIQUE;"
+        ],
+        "correct": 0,
+        "explanation": "MySQL implémente UNIQUE par un index."
+      },
+      {
+        "type": "mcq",
+        "prompt": "The slide 'DELETE CHECK CONSTRAINT' shows ALTER TABLE CUSTOMERS ADD CONSTRAINT myCheckConstraint CHECK(AGE >= 18). What should it be?",
+        "choices": [
+          "ALTER TABLE CUSTOMERS DROP CHECK myCheckConstraint; (or DROP CONSTRAINT)",
+          "DROP TABLE CUSTOMERS;",
+          "ALTER TABLE CUSTOMERS MODIFY AGE NULL;",
+          "It is correct as written"
+        ],
+        "correct": 0,
+        "explanation": "La slide a recopié la commande ADD."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Why is ALTER TABLE EMPLOYEE DROP FOREIGN KEY; (as on the slide) incomplete?",
+        "choices": [
+          "FOREIGN KEY cannot be dropped",
+          "It needs a WHERE clause",
+          "It must be DROP FK",
+          "The name of the foreign key constraint must be given"
+        ],
+        "correct": 3,
+        "explanation": "Une table peut avoir plusieurs FK : DROP FOREIGN KEY nom_fk."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which statement removes a DEFAULT value from SALARY?",
+        "choices": [
+          "UPDATE CUSTOMERS SET SALARY = DEFAULT;",
+          "ALTER TABLE CUSTOMERS DELETE DEFAULT;",
+          "ALTER TABLE CUSTOMERS ALTER COLUMN SALARY DROP DEFAULT;",
+          "ALTER TABLE CUSTOMERS DROP DEFAULT SALARY;"
+        ],
+        "correct": 2,
+        "explanation": "Slide « DELETE DEFAULT CONSTRAINT »."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which column definition rejects any customer younger than 18?",
+        "choices": [
+          "AGE INT UNIQUE",
+          "AGE INT NOT NULL",
+          "AGE INT DEFAULT 18",
+          "AGE INT CHECK (AGE >= 18)"
+        ],
+        "correct": 3,
+        "explanation": "CHECK refuse la ligne si la condition est fausse."
+      },
+      {
+        "type": "mcq",
+        "prompt": "employee has FOREIGN KEY (dept_id) REFERENCES department (dept_id). In which order must the tables be created?",
+        "choices": [
+          "department first, then employee",
+          "Any order",
+          "employee first, then department",
+          "Both in the same statement"
+        ],
+        "correct": 0,
+        "explanation": "La table référencée doit exister."
+      },
+      {
+        "type": "mcq",
+        "prompt": "department contains dept_id 1, 2, 3. What happens with INSERT INTO employee (emp_id, emp_name, dept_id) VALUES ('E09', 'Bo', 9);?",
+        "choices": [
+          "Accepted, department 9 is created",
+          "Accepted, dept_id is set to NULL",
+          "Accepted with a warning",
+          "Rejected: dept_id 9 does not exist in department (foreign key)"
+        ],
+        "correct": 3,
+        "explanation": "Intégrité référentielle."
+      },
+      {
+        "type": "order_steps",
+        "prompt": "Order the lines of this CREATE TABLE statement.",
+        "steps": [
+          "CREATE TABLE department",
+          "(",
+          "dept_id int(3) PRIMARY KEY,",
+          "dept_name varchar(20) UNIQUE",
+          ");"
+        ],
+        "explanation": "Parenthèses, virgule après chaque attribut sauf le dernier, point-virgule."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Write the CREATE TABLE statement for department: dept_id int(3) primary key (column level) and dept_name varchar(20) unique.",
+        "hint": "5 lines: CREATE TABLE department / ( / dept_id … , / dept_name … / );",
+        "steps": [
+          [
+            "CREATE TABLE department"
+          ],
+          [
+            "("
+          ],
+          [
+            "dept_id int(3) PRIMARY KEY,"
+          ],
+          [
+            "dept_name varchar(20) UNIQUE"
+          ],
+          [
+            ");",
+            ")"
+          ]
+        ],
+        "explanation": "Le modèle de l'ACTIVITY de la Lecture 18."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which statement creates employee2 as a copy of employee (structure and data)?",
+        "choices": [
+          "INSERT INTO employee2 TABLE employee;",
+          "COPY employee TO employee2;",
+          "CREATE TABLE employee2 LIKE SELECT employee;",
+          "CREATE TABLE employee2 AS SELECT * FROM employee;"
+        ],
+        "correct": 3,
+        "explanation": "CREATE TABLE … AS subquery."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which command displays the structure of the employee table?",
+        "choices": [
+          "DESC employee;",
+          "VIEW employee;",
+          "SHOW employee;",
+          "SELECT STRUCTURE FROM employee;"
+        ],
+        "correct": 0,
+        "explanation": "DESCRIBE ou DESC."
+      },
+      {
+        "type": "matching",
+        "prompt": "Match each ALTER TABLE action with its effect.",
+        "pairs": [
+          [
+            "RENAME TO",
+            "renames the table"
+          ],
+          [
+            "ADD",
+            "adds a column"
+          ],
+          [
+            "MODIFY",
+            "changes a column's data type"
+          ],
+          [
+            "CHANGE",
+            "renames a column"
+          ],
+          [
+            "DROP COLUMN",
+            "deletes a column"
+          ]
+        ],
+        "explanation": "Slides « Modifying tables »."
+      },
+      {
+        "type": "type_answer",
+        "prompt": "Write the statement that renames table employee2 to staff.",
+        "accept": [
+          "ALTER TABLE employee2 RENAME TO staff;",
+          "ALTER TABLE employee2 RENAME TO staff"
+        ],
+        "placeholder": "SQL command",
+        "explanation": "ALTER TABLE table_name RENAME TO new_table_name;"
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which statement adds two columns email and city to staff?",
+        "choices": [
+          "ALTER TABLE staff ADD email varchar(50) AND city varchar(45);",
+          "ALTER TABLE staff MODIFY (email, city);",
+          "ALTER TABLE staff ADD (email varchar(50), city varchar(45));",
+          "INSERT INTO staff (email, city);"
+        ],
+        "correct": 2,
+        "explanation": "ADD ( col def, col def );"
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which statement renames column email to email_address?",
+        "choices": [
+          "UPDATE staff SET email = email_address;",
+          "ALTER TABLE staff MODIFY email email_address;",
+          "ALTER TABLE staff RENAME email_address;",
+          "ALTER TABLE staff CHANGE email email_address varchar(50);"
+        ],
+        "correct": 3,
+        "explanation": "CHANGE old new type (le type est répété)."
+      },
+      {
+        "type": "type_answer",
+        "prompt": "Write the statement that deletes column city from table staff.",
+        "accept": [
+          "ALTER TABLE staff DROP COLUMN city;",
+          "ALTER TABLE staff DROP COLUMN city",
+          "ALTER TABLE staff DROP city;"
+        ],
+        "placeholder": "SQL command",
+        "explanation": "ALTER TABLE table_name DROP COLUMN column_name;"
+      },
+      {
+        "type": "mcq",
+        "prompt": "ALTER TABLE staff MODIFY email varchar(100) not null; does what?",
+        "choices": [
+          "Renames email",
+          "Adds a column email",
+          "Deletes the NULL values of email",
+          "Changes email to varchar(100) and forbids NULL"
+        ],
+        "correct": 3,
+        "explanation": "MODIFY change le type et la nullabilité."
+      },
+      {
+        "type": "mcq",
+        "prompt": "employee(emp_id, emp_name, entrydate, salary, dept_id). Which INSERT is valid without a column list?",
+        "choices": [
+          "INSERT INTO employee VALUES ('A07', 'ANA');",
+          "INSERT INTO employee VALUES (A07, ANA, 2000-05-13, 4500, 1);",
+          "INSERT employee ('A07', 'ANA', '2000-05-13', 4500, 1);",
+          "INSERT INTO employee VALUES ('A07', 'ANA', '2000-05-13', 4500, 1);"
+        ],
+        "correct": 3,
+        "explanation": "Sans liste : toutes les valeurs, dans l'ordre, textes entre apostrophes."
+      },
+      {
+        "type": "mcq",
+        "prompt": "INSERT INTO employee (emp_id, emp_name) VALUES ('A08', 'BEN'); salary has DEFAULT 3500.00. What is Ben's salary?",
+        "choices": [
+          "The insert fails",
+          "3500",
+          "NULL",
+          "0"
+        ],
+        "correct": 1,
+        "explanation": "Les colonnes absentes prennent leur DEFAULT."
+      },
+      {
+        "type": "mcq",
+        "prompt": "emp_name is NOT NULL. What happens with INSERT INTO employee (emp_id) VALUES ('A09');?",
+        "choices": [
+          "Accepted with emp_name = ''",
+          "Accepted with emp_name = NULL",
+          "Rejected: emp_name cannot be NULL",
+          "Accepted with emp_name = 'A09'"
+        ],
+        "correct": 2,
+        "explanation": "NOT NULL sans DEFAULT."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Table Person(LastName, FirstName, Address, City). Write the UPDATE that sets FirstName to 'Nina' for the person whose LastName is 'Rahmat'.",
+        "hint": "3 lines: UPDATE … / SET … / WHERE …",
+        "steps": [
+          [
+            "UPDATE Person"
+          ],
+          [
+            "SET FirstName = 'Nina'",
+            "SET FirstName = \"Nina\""
+          ],
+          [
+            "WHERE LastName = 'Rahmat';",
+            "WHERE LastName = 'Rahmat'",
+            "WHERE LastName = \"Rahmat\";",
+            "WHERE LastName = \"Rahmat\""
+          ]
+        ],
+        "explanation": "UPDATE table SET col = val WHERE condition;"
+      },
+      {
+        "type": "mcq",
+        "prompt": "How do you change both Address and City of Rahmat in one UPDATE?",
+        "choices": [
+          "SET (Address, City) = 'Gita 12', 'Kuching'",
+          "SET Address = 'Gita 12' AND City = 'Kuching'",
+          "SET Address = 'Gita 12', City = 'Kuching'",
+          "Two SET keywords"
+        ],
+        "correct": 2,
+        "explanation": "Une virgule entre les affectations."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What does UPDATE Person SET City = 'Kuching'; do?",
+        "choices": [
+          "Adds a new row",
+          "Nothing without WHERE",
+          "Only the first row",
+          "Sets City to 'Kuching' for EVERY row"
+        ],
+        "correct": 3,
+        "explanation": "Sans WHERE : toute la table."
+      },
+      {
+        "type": "type_answer",
+        "prompt": "Write the statement that deletes the person whose LastName is 'Rahmat' from table Person.",
+        "accept": [
+          "DELETE FROM Person WHERE LastName = 'Rahmat';",
+          "DELETE FROM Person WHERE LastName = 'Rahmat'",
+          "DELETE FROM Person WHERE LastName='Rahmat';",
+          "DELETE FROM Person WHERE LastName='Rahmat'"
+        ],
+        "placeholder": "SQL command",
+        "explanation": "DELETE FROM table WHERE condition;"
+      },
+      {
+        "type": "mcq",
+        "prompt": "What does DELETE FROM Person; do?",
+        "choices": [
+          "Deletes the first row",
+          "Deletes all rows; the table structure stays",
+          "Deletes the table",
+          "Does nothing without WHERE"
+        ],
+        "correct": 1,
+        "explanation": "Structure, attributs et index restent."
+      },
+      {
+        "type": "matching",
+        "prompt": "Match each statement with its effect.",
+        "pairs": [
+          [
+            "DELETE FROM t WHERE …",
+            "removes the chosen rows (DML)"
+          ],
+          [
+            "TRUNCATE TABLE t",
+            "removes all rows, no WHERE allowed (DDL)"
+          ],
+          [
+            "DROP TABLE t",
+            "removes the table itself"
+          ]
+        ],
+        "explanation": "Seul DROP fait disparaître la table."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which statement about TRUNCATE is TRUE?",
+        "choices": [
+          "It deletes the table structure",
+          "It removes only NULL rows",
+          "It cannot use a WHERE clause",
+          "It is a DML command"
+        ],
+        "correct": 2,
+        "explanation": "TRUNCATE (DDL) vide toute la table."
+      },
+      {
+        "type": "mcq",
+        "prompt": "The slide's second INSERT uses INSERT INTO employee (empno, empname) VALUES ('A07', 'ANA'). What is wrong?",
+        "choices": [
+          "Nothing",
+          "VALUES must come first",
+          "Text values cannot be quoted",
+          "The columns are named emp_id and emp_name"
+        ],
+        "correct": 3,
+        "explanation": "Mauvais noms de colonnes ; et 'A07' existerait déjà (PK)."
+      }
+    ],
+    "flashcards": [
+      {
+        "front": "4 familles SQL",
+        "back": "DDL (CREATE, ALTER, DROP, TRUNCATE, RENAME ; auto-commit) / DML (SELECT, INSERT, UPDATE, DELETE) / DCL (GRANT, REVOKE) / TCL (COMMIT, ROLLBACK)."
+      },
+      {
+        "front": "6 constraints",
+        "back": "PRIMARY KEY (= NOT NULL + UNIQUE), FOREIGN KEY, NOT NULL, UNIQUE, CHECK, DEFAULT ; niveau colonne ou table."
+      },
+      {
+        "front": "CHAR vs VARCHAR",
+        "back": "CHAR(n) longueur fixe ; VARCHAR(n) longueur variable (longueur + 1 octet)."
+      },
+      {
+        "front": "Entiers MySQL",
+        "back": "TINYINT 1 o (−128..127), SMALLINT 2, MEDIUMINT 3, INT 4, BIGINT 8."
+      },
+      {
+        "front": "Dates",
+        "back": "DATE YYYY-MM-DD ; DATETIME YYYY-MM-DD HH:MM:SS ; TIME HH:MM:SS ; TIMESTAMP 4 octets."
+      },
+      {
+        "front": "ALTER TABLE",
+        "back": "RENAME TO (table) ; ADD col / ADD (…) ; MODIFY col type ; CHANGE old new type ; DROP COLUMN col."
+      },
+      {
+        "front": "Créer / copier / voir / supprimer",
+        "back": "CREATE TABLE t (…); CREATE TABLE t2 AS SELECT …; DESC t; DROP TABLE t;"
+      },
+      {
+        "front": "INSERT",
+        "back": "INSERT INTO t (c1, c2) VALUES (v1, v2); sans liste = toutes les valeurs dans l'ordre ; absentes → DEFAULT / NULL."
+      },
+      {
+        "front": "UPDATE / DELETE",
+        "back": "UPDATE t SET a = 1, b = 2 WHERE …; DELETE FROM t WHERE …; sans WHERE = toutes les lignes."
+      },
+      {
+        "front": "DELETE / TRUNCATE / DROP",
+        "back": "DML lignes choisies / DDL toutes les lignes, pas de WHERE / DDL la table disparaît."
+      }
+    ],
+    "lesson": "# Database Design — Week 11 · SQL 1 & 2 : DDL, Constraints, INSERT / UPDATE / DELETE\n\n**Cours** : **Lecture 17**, *Structured Query Language (SQL) – 1* (créer une\nbase, une table, les **data types** et les **6 constraints**) et **Lecture\n18**, *SQL – 2* (les commandes **DDL**, **CREATE TABLE … AS**, **DESC**,\n**DROP**, **ALTER TABLE** sous toutes ses formes, puis le DML **INSERT**,\n**UPDATE**, **DELETE** et **TRUNCATE**). Les exemples sont en **MySQL**.\n\n> **En bref.** SQL (*Structured Query Language*, prononcé « **sequel** »,\n> créé par **IBM**) est le langage **standard** des SGBD relationnels ; ses\n> instructions sont **déclaratives** et **pas sensibles à la casse**. 4\n> familles : **DDL** (structure : CREATE, ALTER, DROP, TRUNCATE, RENAME —\n> **auto-commit**), **DML** (données : SELECT, INSERT, UPDATE, DELETE),\n> **DCL** (droits : GRANT, REVOKE), **TCL** (transactions : COMMIT,\n> ROLLBACK). Les **constraints** : **PRIMARY KEY** (= NOT NULL + UNIQUE),\n> **FOREIGN KEY**, **NOT NULL**, **UNIQUE**, **CHECK**, **DEFAULT**. **UPDATE**\n> et **DELETE** sans **WHERE** touchent **toutes** les lignes. **DELETE**\n> (DML, WHERE possible) ≠ **TRUNCATE** (DDL, vide tout, pas de WHERE) ≠\n> **DROP** (supprime la table elle-même).\n\n---\n\n## 1. SQL et ses 4 familles de commandes\n\n```diagram\n{\n  \"title\": \"Les 4 familles de commandes SQL (slide « Example of SQL statements »).\",\n  \"nodes\": [\n    { \"id\": \"sql\", \"x\": 425, \"y\": 40, \"w\": 120, \"label\": \"SQL\", \"tone\": \"neutral\", \"filled\": true, \"bold\": true },\n    { \"id\": \"ddl\", \"x\": 110, \"y\": 150, \"w\": 190, \"label\": \"DDL\\nData Definition Language\", \"tone\": \"sky\", \"filled\": true, \"size\": 12 },\n    { \"id\": \"dml\", \"x\": 320, \"y\": 150, \"w\": 190, \"label\": \"DML\\nData Manipulation\", \"tone\": \"emerald\", \"filled\": true, \"size\": 12 },\n    { \"id\": \"dcl\", \"x\": 530, \"y\": 150, \"w\": 190, \"label\": \"DCL\\nData Control\", \"tone\": \"amber\", \"filled\": true, \"size\": 12 },\n    { \"id\": \"tcl\", \"x\": 740, \"y\": 150, \"w\": 190, \"label\": \"TCL\\nTransaction Control\", \"tone\": \"violet\", \"filled\": true, \"size\": 12 },\n    { \"id\": \"ddl2\", \"x\": 110, \"y\": 265, \"w\": 190, \"shape\": \"note\", \"tone\": \"sky\", \"size\": 12, \"label\": \"CREATE, ALTER, DROP,\\nTRUNCATE, RENAME, USE\" },\n    { \"id\": \"dml2\", \"x\": 320, \"y\": 265, \"w\": 190, \"shape\": \"note\", \"tone\": \"emerald\", \"size\": 12, \"label\": \"SELECT, INSERT INTO,\\nUPDATE, DELETE\" },\n    { \"id\": \"dcl2\", \"x\": 530, \"y\": 265, \"w\": 190, \"shape\": \"note\", \"tone\": \"amber\", \"size\": 12, \"label\": \"GRANT, REVOKE\" },\n    { \"id\": \"tcl2\", \"x\": 740, \"y\": 265, \"w\": 190, \"shape\": \"note\", \"tone\": \"violet\", \"size\": 12, \"label\": \"COMMIT, ROLLBACK\" }\n  ],\n  \"edges\": [\n    { \"from\": \"sql\", \"to\": \"ddl\" }, { \"from\": \"sql\", \"to\": \"dml\" }, { \"from\": \"sql\", \"to\": \"dcl\" }, { \"from\": \"sql\", \"to\": \"tcl\" },\n    { \"from\": \"ddl\", \"to\": \"ddl2\", \"arrow\": \"none\" }, { \"from\": \"dml\", \"to\": \"dml2\", \"arrow\": \"none\" }, { \"from\": \"dcl\", \"to\": \"dcl2\", \"arrow\": \"none\" }, { \"from\": \"tcl\", \"to\": \"tcl2\", \"arrow\": \"none\" }\n  ]\n}\n```\n\n| Famille | Agit sur… | Commandes | À savoir |\n|---|---|---|---|\n| **DDL** | la **structure** (tables, bases) | **create, alter, truncate, drop, rename** | **auto-committed** : les changements sont **enregistrés définitivement** |\n| **DML** | les **données** (lignes) | **SELECT, INSERT INTO, UPDATE, DELETE** | |\n| **DCL** | les **droits** | **GRANT, REVOKE** | |\n| **TCL** | les **transactions** | **COMMIT, ROLLBACK** | |\n\nPoints de la slide d'introduction : SQL a été **développé par IBM**, se\nprononce **« sequel »**, sert à **stocker, manipuler et récupérer** des\ndonnées, et c'est **le langage standard** des bases relationnelles.\n\n## 2. Base de données : CREATE DATABASE, USE\n\n```sql\nCREATE DATABASE mydatabase;   -- toutes les tables sont stockées dans une base\nUSE mydatabase;               -- choisir la base courante quand il y en a plusieurs\n```\n\n## 3. CREATE TABLE et data types\n\n```sql\nCREATE TABLE table_name\n(\n  column_name  data_type [UNIQUE | NOT NULL],\n  [PRIMARY KEY (column_name),]\n  [FOREIGN KEY (foreign_key_column) REFERENCES parent_table_name (column)]\n);\n```\n\nRègles d'écriture (slide « Note the following features ») :\n\n- la **liste des attributs** est entre **parenthèses** ;\n- une **virgule** après chaque attribut (pas après le dernier) ;\n- la commande se termine par un **point-virgule** ;\n- une **PK** contient implicitement **NOT NULL** et **UNIQUE** (**entity\n  integrity**) ;\n- les instructions SQL **ne sont pas sensibles à la casse**.\n\n### Data types (MySQL)\n\n| Type | Taille | Description |\n|---|---|---|\n| **CHAR(Length)** | Length octets | chaîne de **longueur fixe**, 0 à 255 caractères |\n| **VARCHAR(Length)** | longueur + 1 octet | chaîne de **longueur variable**, 0 à 255 (voir piège) |\n| TINYTEXT / TEXT / MEDIUMTEXT / LONGTEXT | longueur + 1 / 2 / 3 / 4 | max 255 / 65 535 / 16 777 215 / 4 294 967 295 caractères |\n| **TINYINT** | **1** octet | −128 à 127 (0 à 255 unsigned) |\n| SMALLINT | 2 octets | −32 768 à 32 767 (0 à 65 535 unsigned) |\n| MEDIUMINT | 3 octets | −8 388 608 à 8 388 607 |\n| **INT** | **4** octets | −2 147 483 648 à 2 147 483 647 |\n| BIGINT | 8 octets | ±9,2 × 10<sup>18</sup> |\n| **FLOAT** | 4 octets | petit nombre à virgule flottante |\n| **DOUBLE(Length, Decimals)** | 8 octets | grand nombre à virgule flottante |\n| **DECIMAL(Length, Decimals)** | Length + 1 ou + 2 | nombre à **virgule fixe** (stocké comme une chaîne) |\n| **DATE** | 3 octets | **YYYY-MM-DD** |\n| **DATETIME** | 8 octets | **YYYY-MM-DD HH:MM:SS** |\n| **TIMESTAMP** | 4 octets | YYYYMMDDHHMMSS, plage jusqu'en **2037** (en réalité janvier 2038) |\n| **TIME** | 3 octets | **HH:MM:SS** |\n| **ENUM** | 1 ou 2 octets | **une** valeur parmi une liste |\n| **SET** | 1, 2, 3, 4 ou 8 | **plusieurs** valeurs parmi une liste |\n\n> **Erreur de la slide :** VARCHAR est décrit comme « a **fixed**-length\n> field », copié de la ligne CHAR. C'est faux : **CHAR = longueur fixe**\n> (complété par des espaces), **VARCHAR = longueur variable** (d'où « String\n> length + 1 bytes »).\n>\n> **DECIMAL(7, 0)** = 7 chiffres au total, **0** après la virgule : 3500.00\n> est stocké **3500**. **DECIMAL(18, 2)** = 18 chiffres dont **2** décimales.\n\n## 4. Les 6 constraints\n\nLes **constraints** imposent des **règles** aux données : elles **empêchent\nla saisie de données invalides**, garantissent la **fiabilité** des données,\net peuvent **empêcher la suppression** d'une table dont d'autres dépendent.\nOn les déclare dans **CREATE TABLE** ou après coup avec **ALTER TABLE**, au\n**niveau colonne** (une seule colonne) ou au **niveau table** (plusieurs\ncolonnes possibles).\n\n| Constraint | Rôle |\n|---|---|\n| **PRIMARY KEY** | identifie **chaque ligne** de façon unique ; applique **automatiquement NOT NULL + UNIQUE** |\n| **FOREIGN KEY** | **relie deux tables** (*referencing key*) : la FK d'une table correspond à la **PK** d'une autre |\n| **NOT NULL** | la colonne **ne peut pas** être NULL ; **NULL ≠ « pas de donnée »**, c'est une donnée **inconnue** |\n| **UNIQUE** | toutes les valeurs de la colonne sont **différentes** |\n| **CHECK** | toutes les valeurs **satisfont une condition** ; si elle est fausse, la ligne est **refusée** |\n| **DEFAULT** | **valeur par défaut** quand **INSERT INTO** n'en fournit pas |\n\n```diagram\n{\n  \"title\": \"department (parent) et employee (enfant) : les constraints de l'« ACTIVITY » de la Lecture 18.\",\n  \"nodes\": [\n    { \"id\": \"d\", \"x\": 130, \"y\": 40, \"shape\": \"table\", \"size\": 11, \"label\": \"department\", \"rows\": [[\"Colonne\",\"Type\",\"Constraint\"],[\"dept_id\",\"int(3)\",\"PRIMARY KEY\"],[\"dept_name\",\"varchar(20)\",\"UNIQUE\"]], \"mark\": [1], \"cols\": [75,80,95] },\n    { \"id\": \"e\", \"x\": 520, \"y\": 40, \"shape\": \"table\", \"size\": 11, \"label\": \"employee\", \"rows\": [[\"Colonne\",\"Type\",\"Constraint\"],[\"emp_id\",\"VARCHAR(5)\",\"PRIMARY KEY\"],[\"emp_name\",\"VARCHAR(15)\",\"NOT NULL\"],[\"entrydate\",\"TIMESTAMP\",\"DEFAULT CURRENT_TIMESTAMP\"],[\"salary\",\"DECIMAL(7,0)\",\"DEFAULT 3500.00\"],[\"dept_id\",\"int(3)\",\"FOREIGN KEY\"]], \"mark\": [1,5], \"cols\": [75,90,190] }\n  ],\n  \"edges\": [ { \"from\": \"e\", \"to\": \"d\", \"label\": \"REFERENCES department(dept_id)\", \"via\": [[520, 240], [130, 240]] } ]\n}\n```\n\n```sql\nCREATE TABLE department\n(\n  dept_id    int(3) PRIMARY KEY,\n  dept_name  varchar(20) UNIQUE\n);\n\nCREATE TABLE employee\n(\n  emp_id     VARCHAR(5) PRIMARY KEY,\n  emp_name   VARCHAR(15) NOT NULL,\n  entrydate  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  salary     DECIMAL(7,0) DEFAULT 3500.00,\n  dept_id    int(3),\n  FOREIGN KEY (dept_id) REFERENCES department (dept_id)\n);\n```\n\n> **Ordre obligatoire :** créer **department d'abord**. La FK d'employee\n> référence une table qui doit **déjà exister**. Pour la même raison, on ne\n> peut pas insérer un employé avec un dept_id **absent** de department.\n\n### Ajouter / supprimer chaque constraint\n\n| Constraint | Dans CREATE TABLE | Ajouter avec ALTER TABLE | Supprimer |\n|---|---|---|---|\n| **PRIMARY KEY** (1 colonne) | `dept_id int(3) PRIMARY KEY` (niveau colonne) ou `PRIMARY KEY (dept_id)` (niveau table) | `ALTER TABLE department ADD PRIMARY KEY (dept_id);` | `ALTER TABLE department DROP PRIMARY KEY;` |\n| **PK composite** | `PRIMARY KEY (ID, NAME)` (**niveau table obligatoire**) | `ALTER TABLE customers ADD PRIMARY KEY (ID, NAME);` | idem |\n| **FOREIGN KEY** | `FOREIGN KEY (dept_id) REFERENCES department (dept_id)` | `ALTER TABLE employee ADD FOREIGN KEY (dept_id) REFERENCES department (dept_id);` | `ALTER TABLE employee DROP FOREIGN KEY nom_de_la_fk;` |\n| **NOT NULL** | `dept_name varchar(20) NOT NULL` | `ALTER TABLE department MODIFY dept_name varchar(20) NOT NULL;` | `ALTER TABLE department MODIFY dept_name varchar(20) NULL;` |\n| **UNIQUE** | `dept_name varchar(20) UNIQUE` | `ALTER TABLE department MODIFY dept_name varchar(20) UNIQUE;` ou `ALTER TABLE customers ADD CONSTRAINT myUniqueConstraint UNIQUE (AGE, SALARY);` | `ALTER TABLE customers DROP INDEX myUniqueConstraint;` |\n| **CHECK** | `AGE INT CHECK (AGE >= 18)` | `ALTER TABLE customers ADD CONSTRAINT myCheckConstraint CHECK (AGE >= 18);` ou `MODIFY AGE INT NOT NULL CHECK (AGE >= 18);` | `ALTER TABLE customers DROP CHECK myCheckConstraint;` |\n| **DEFAULT** | `SALARY DECIMAL(18,2) DEFAULT 3000.00` | `ALTER TABLE customers MODIFY SALARY DECIMAL(18,2) DEFAULT 5000.00;` | `ALTER TABLE customers ALTER COLUMN SALARY DROP DEFAULT;` |\n\n> **Corrections des slides :**\n> - **DROP FOREIGN KEY** : la slide écrit `ALTER TABLE EMPLOYEE DROP FOREIGN\n>   KEY;`. Il faut le **nom de la contrainte** (une table peut avoir\n>   plusieurs FK), par exemple `DROP FOREIGN KEY employee_ibfk_1`.\n> - **DELETE CHECK CONSTRAINT** : la slide recopie la commande **ADD\n>   CONSTRAINT**. Pour supprimer : `DROP CHECK myCheckConstraint` (MySQL)\n>   ou `DROP CONSTRAINT myCheckConstraint` (standard SQL).\n> - « MySQL does not support CHECK » : c'était vrai **avant MySQL 8.0.16**.\n>   Les versions récentes appliquent CHECK.\n> - Une **constraint nommée** (`ADD CONSTRAINT nom …`) peut couvrir\n>   **plusieurs colonnes** et se supprime **par son nom**.\n\n## 5. Les autres commandes DDL (Lecture 18)\n\n| But | Commande |\n|---|---|\n| créer une table **à partir d'une requête** (structure + données) | `CREATE TABLE employee2 AS SELECT * FROM employee;` ou `… AS SELECT emp_id, emp_name FROM employee;` |\n| afficher la **structure** d'une table | `DESCRIBE employee;` ou `DESC employee;` |\n| **supprimer la table** entière (structure + données) | `DROP TABLE employee2;` |\n| **renommer** une table | `ALTER TABLE employee2 RENAME TO staff;` |\n| **ajouter une** colonne | `ALTER TABLE staff ADD email varchar(50);` |\n| **ajouter plusieurs** colonnes | `ALTER TABLE staff ADD (email varchar(50), city varchar(45));` |\n| **modifier** le type / NULL d'une colonne | `ALTER TABLE staff MODIFY email varchar(100) NOT NULL;` |\n| **supprimer** une colonne | `ALTER TABLE staff DROP COLUMN city;` |\n| **renommer** une colonne | `ALTER TABLE staff CHANGE email email_address varchar(50);` |\n\n```diagram\n{\n  \"title\": \"ALTER TABLE : le mot-clé après le nom de la table dit ce qu'on fait.\",\n  \"nodes\": [\n    { \"id\": \"a\", \"x\": 100, \"y\": 160, \"w\": 170, \"label\": \"ALTER TABLE staff\", \"tone\": \"sky\", \"filled\": true, \"bold\": true, \"size\": 12 },\n    { \"id\": \"r\", \"x\": 560, \"y\": 40, \"w\": 300, \"label\": \"RENAME TO new_name → renommer la table\", \"size\": 11 },\n    { \"id\": \"ad\", \"x\": 560, \"y\": 100, \"w\": 300, \"label\": \"ADD col type → ajouter (ADD (…, …) : plusieurs)\", \"size\": 11 },\n    { \"id\": \"mo\", \"x\": 560, \"y\": 160, \"w\": 300, \"label\": \"MODIFY col nouveau_type → changer le type\", \"size\": 11 },\n    { \"id\": \"ch\", \"x\": 560, \"y\": 220, \"w\": 300, \"label\": \"CHANGE old new type → renommer la colonne\", \"size\": 11 },\n    { \"id\": \"dr\", \"x\": 560, \"y\": 280, \"w\": 300, \"label\": \"DROP COLUMN col → supprimer la colonne\", \"size\": 11 }\n  ],\n  \"edges\": [ { \"from\": \"a\", \"to\": \"r\" }, { \"from\": \"a\", \"to\": \"ad\" }, { \"from\": \"a\", \"to\": \"mo\" }, { \"from\": \"a\", \"to\": \"ch\" }, { \"from\": \"a\", \"to\": \"dr\" } ]\n}\n```\n\n> **MODIFY vs CHANGE :** **MODIFY** garde le **nom** et change le **type** ;\n> **CHANGE** donne un **nouveau nom** (et il faut **répéter le type**, même\n> s'il ne change pas).\n\n## 6. DML : INSERT, UPDATE, DELETE\n\n### INSERT INTO : ajouter des lignes\n\n```sql\nINSERT INTO table_name (column1, column2, …) VALUES (value1, value2, …);\n\n-- toutes les colonnes, dans l'ordre de la table :\nINSERT INTO employee VALUES ('A07', 'ANA', '2000-05-13', 4500, 1);\n\n-- seulement certaines colonnes (au moins la clé primaire) :\nINSERT INTO employee (emp_id, emp_name) VALUES ('A07', 'ANA');\n```\n\n- **Sans liste de colonnes** : il faut une valeur **pour chaque colonne**,\n  **dans l'ordre** de la table.\n- **Avec liste** : les colonnes absentes prennent leur **DEFAULT** (ou NULL)\n  ; ici entrydate = maintenant, salary = **3500**, dept_id = NULL.\n- Les **textes et dates** vont **entre apostrophes** : `'ANA'`,\n  `'2000-05-13'`.\n\n> **Coquille de la slide :** la 2e requête écrit `(empno, empname)` alors\n> que les colonnes s'appellent **emp_id** et **emp_name**. Avec les vrais\n> noms, elle fonctionne. Les deux INSERT utilisent le même **'A07'** : le\n> second serait **refusé** (PRIMARY KEY dupliquée).\n\n### UPDATE : modifier des lignes\n\n```sql\nUPDATE table_name SET column_name = new_value WHERE column_name = some_value;\n```\n\n```diagram\n{\n  \"title\": \"Table Person : UPDATE … SET FirstName = 'Nina' WHERE LastName = 'Rahmat', puis SET Address = 'Gita 12', City = 'Kuching' (plusieurs colonnes, séparées par des virgules).\",\n  \"nodes\": [\n    { \"id\": \"a\", \"x\": 160, \"y\": 40, \"shape\": \"table\", \"size\": 11, \"label\": \"Avant\", \"rows\": [[\"LastName\",\"FirstName\",\"Address\",\"City\"],[\"Nilsen\",\"Fred\",\"Matang 22\",\"Kuching\"],[\"Rahmat\",\"\",\"Gita 67\",\"\"]], \"cols\": [70,75,80,65] },\n    { \"id\": \"b\", \"x\": 640, \"y\": 40, \"shape\": \"table\", \"size\": 11, \"label\": \"Après les deux UPDATE\", \"rows\": [[\"LastName\",\"FirstName\",\"Address\",\"City\"],[\"Nilsen\",\"Fred\",\"Matang 22\",\"Kuching\"],[\"Rahmat\",\"Nina\",\"Gita 12\",\"Kuching\"]], \"mark\": [2], \"cols\": [70,75,80,65] }\n  ],\n  \"edges\": [ { \"from\": \"a\", \"to\": \"b\", \"label\": \"2 × UPDATE\" } ]\n}\n```\n\n```sql\nUPDATE Person SET FirstName = 'Nina' WHERE LastName = 'Rahmat';\nUPDATE Person SET Address = 'Gita 12', City = 'Kuching' WHERE LastName = 'Rahmat';\n```\n\n> **Piège n° 1 de l'exam :** **UPDATE sans WHERE** modifie **toutes** les\n> lignes de la table.\n\n### DELETE : supprimer des lignes\n\n```sql\nDELETE FROM Person WHERE LastName = 'Rahmat';   -- supprime Nina Rahmat\nDELETE FROM Person;                             -- supprime TOUTES les lignes\n```\n\nSans WHERE, DELETE vide la table mais **la structure, les attributs et les\nindex restent**.\n\n### TRUNCATE, DELETE, DROP\n\n```diagram\n{\n  \"title\": \"Trois façons de « supprimer » : seul DROP fait disparaître la table elle-même.\",\n  \"nodes\": [\n    { \"id\": \"de\", \"x\": 130, \"y\": 60, \"w\": 220, \"label\": \"DELETE FROM t [WHERE …]\", \"tone\": \"emerald\", \"filled\": true, \"size\": 12 },\n    { \"id\": \"tr\", \"x\": 400, \"y\": 60, \"w\": 220, \"label\": \"TRUNCATE TABLE t\", \"tone\": \"amber\", \"filled\": true, \"size\": 12 },\n    { \"id\": \"dr\", \"x\": 670, \"y\": 60, \"w\": 220, \"label\": \"DROP TABLE t\", \"tone\": \"rose\", \"filled\": true, \"size\": 12 },\n    { \"id\": \"de2\", \"x\": 130, \"y\": 170, \"w\": 220, \"shape\": \"note\", \"tone\": \"emerald\", \"size\": 11, \"label\": \"DML\\nlignes choisies (WHERE)\\nou toutes si pas de WHERE\\nla table reste\" },\n    { \"id\": \"tr2\", \"x\": 400, \"y\": 170, \"w\": 220, \"shape\": \"note\", \"tone\": \"amber\", \"size\": 11, \"label\": \"DDL\\nTOUTES les lignes\\nPAS de WHERE possible\\nla table reste (vide)\" },\n    { \"id\": \"dr2\", \"x\": 670, \"y\": 170, \"w\": 220, \"shape\": \"note\", \"tone\": \"rose\", \"size\": 11, \"label\": \"DDL\\nstructure + données\\nla table n'existe plus\" }\n  ],\n  \"edges\": [ { \"from\": \"de\", \"to\": \"de2\", \"arrow\": \"none\" }, { \"from\": \"tr\", \"to\": \"tr2\", \"arrow\": \"none\" }, { \"from\": \"dr\", \"to\": \"dr2\", \"arrow\": \"none\" } ]\n}\n```\n\n| | DELETE | TRUNCATE | DROP |\n|---|---|---|---|\n| Famille | **DML** | **DDL** | **DDL** |\n| WHERE possible ? | **oui** | **non** | non |\n| Lignes supprimées | celles du WHERE (toutes sinon) | **toutes** | toutes |\n| La table existe encore ? | **oui** | **oui** (vide) | **non** |\n\n---\n\n## Pièges d'exam\n\n- SQL = **IBM**, « **sequel** », **pas sensible à la casse** (sauf les\n  valeurs entre apostrophes, selon le SGBD).\n- **TRUNCATE est du DDL**, DELETE du DML. **Les commandes DDL sont\n  auto-committed.**\n- **USE** apparaît avec le DDL sur la slide ; **SELECT** fait partie du\n  **DML**.\n- **PRIMARY KEY = NOT NULL + UNIQUE** ; une PK **composite** se déclare au\n  **niveau table** : `PRIMARY KEY (ID, NAME)`.\n- **NULL** = valeur **inconnue**, pas « vide » ni 0.\n- **CHAR** = longueur fixe, **VARCHAR** = variable (la slide se trompe).\n- Créer la table **parent** (department) **avant** l'enfant (employee) ;\n  une FK ne peut pointer que vers une valeur **existante**.\n- **MODIFY** = changer le type ; **CHANGE** = renommer (+ type) ; **RENAME\n  TO** = renommer la **table** ; **DROP COLUMN** = supprimer une colonne.\n- **UPDATE / DELETE sans WHERE** = **toute** la table.\n- UPDATE de plusieurs colonnes : `SET a = …, b = …` (une **virgule**, pas\n  AND).\n- INSERT sans liste de colonnes : **toutes** les valeurs **dans l'ordre**.\n- DELETE ≠ TRUNCATE ≠ DROP (tableau ci-dessus).\n\n## À retenir\n\n- DDL (CREATE, ALTER, DROP, TRUNCATE, RENAME) / DML (SELECT, INSERT,\n  UPDATE, DELETE) / DCL (GRANT, REVOKE) / TCL (COMMIT, ROLLBACK).\n- 6 constraints : PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, CHECK,\n  DEFAULT ; niveau colonne ou niveau table ; ALTER TABLE ADD / MODIFY /\n  DROP.\n- `CREATE TABLE t2 AS SELECT …`, `DESC t`, `DROP TABLE t`.\n- `INSERT INTO t (cols) VALUES (…)`, `UPDATE t SET … WHERE …`, `DELETE FROM\n  t WHERE …`, `TRUNCATE TABLE t`.\n"
+  },
+  {
+    "name": "Week 12",
+    "key": "school-db-w12",
+    "color": "violet",
+    "parent": "school-db",
+    "questions": [],
+    "exercises": [
+      {
+        "type": "mcq",
+        "prompt": "Every SQL query is based on which command?",
+        "choices": [
+          "QUERY",
+          "GET",
+          "FROM",
+          "SELECT"
+        ],
+        "correct": 3,
+        "explanation": "« All queries are based on the SELECT command »."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What does SELECT * FROM customer; display?",
+        "choices": [
+          "Only the primary key",
+          "Only the first column",
+          "Nothing: * is invalid",
+          "All columns of customer (the entire table)"
+        ],
+        "correct": 3,
+        "explanation": "* = toutes les colonnes."
+      },
+      {
+        "type": "mcq",
+        "prompt": "By default, does SELECT address FROM employee; show duplicate rows?",
+        "choices": [
+          "Only if ORDER BY is used",
+          "Only for numbers",
+          "No, duplicates are removed",
+          "Yes, all rows including duplicates"
+        ],
+        "correct": 3,
+        "explanation": "Il faut DISTINCT pour retirer les doublons."
+      },
+      {
+        "type": "type_answer",
+        "prompt": "address values: CHERAS, BANGI, BANGI, AMPANG, BANGI, KAJANG. How many rows does SELECT DISTINCT address FROM employee; return?",
+        "accept": [
+          "4"
+        ],
+        "placeholder": "a number",
+        "explanation": "CHERAS, BANGI, AMPANG, KAJANG."
+      },
+      {
+        "type": "type_answer",
+        "prompt": "Write the keyword that removes duplicate rows from a SELECT result.",
+        "accept": [
+          "DISTINCT"
+        ],
+        "placeholder": "keyword",
+        "explanation": "SELECT DISTINCT col FROM table;"
+      },
+      {
+        "type": "mcq",
+        "prompt": "rental_rate = 0.99. What does rental_rate+10*12 give?",
+        "choices": [
+          "130.99",
+          "120.99",
+          "131.88",
+          "10.99"
+        ],
+        "correct": 1,
+        "explanation": "* avant + : 0.99 + 120."
+      },
+      {
+        "type": "mcq",
+        "prompt": "rental_rate = 0.99. What does (rental_rate+10)*12 give?",
+        "choices": [
+          "120.99",
+          "11.88",
+          "10.99",
+          "131.88"
+        ],
+        "correct": 3,
+        "explanation": "10.99 × 12 = 131.88."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which alias is INVALID without quotes?",
+        "choices": [
+          "newrate",
+          "new rate",
+          "rate10",
+          "new_rate"
+        ],
+        "correct": 1,
+        "explanation": "Un alias contenant un espace doit être entre apostrophes : AS 'new rate'."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Is the keyword AS mandatory to give an alias?",
+        "choices": [
+          "Only for numbers",
+          "Yes, always",
+          "No: rental_rate+10 'new rate' also works",
+          "Only in ORDER BY"
+        ],
+        "correct": 2,
+        "explanation": "Les deux formes de la slide sont valides."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which clause restricts the ROWS returned?",
+        "choices": [
+          "ORDER BY",
+          "WHERE",
+          "DISTINCT",
+          "SELECT"
+        ],
+        "correct": 1,
+        "explanation": "WHERE = σ ; SELECT colonnes = ∏."
+      },
+      {
+        "type": "mcq",
+        "prompt": "A WHERE condition can return which values?",
+        "choices": [
+          "A number of rows",
+          "TRUE, FALSE or UNKNOWN",
+          "Only TRUE or FALSE",
+          "0 or 1"
+        ],
+        "correct": 1,
+        "explanation": "UNKNOWN quand un NULL intervient."
+      },
+      {
+        "type": "matching",
+        "prompt": "Match each operator with its meaning.",
+        "pairs": [
+          [
+            "<>",
+            "not equal"
+          ],
+          [
+            "BETWEEN … AND …",
+            "inside an inclusive range"
+          ],
+          [
+            "LIKE",
+            "search for a pattern"
+          ],
+          [
+            "IN (…)",
+            "equal to one value of a list"
+          ],
+          [
+            "IS NULL",
+            "is a null value"
+          ]
+        ],
+        "explanation": "Tableau « Comparison & logical operator »."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Does BETWEEN 9.00 AND 12.00 include 9.00 and 12.00?",
+        "choices": [
+          "Yes, both bounds are included",
+          "No, both are excluded",
+          "Only 9.00",
+          "Only 12.00"
+        ],
+        "correct": 0,
+        "explanation": "« Between an inclusive range »."
+      },
+      {
+        "type": "mcq",
+        "prompt": "WHERE replacement_cost BETWEEN 9.00 AND 12.00 is equivalent to:",
+        "choices": [
+          "WHERE replacement_cost >= 9.00 OR replacement_cost <= 12.00",
+          "WHERE replacement_cost >= 9.00 AND replacement_cost <= 12.00",
+          "WHERE replacement_cost > 9.00 AND replacement_cost < 12.00",
+          "WHERE replacement_cost IN (9.00, 12.00)"
+        ],
+        "correct": 1,
+        "explanation": "Bornes incluses, AND."
+      },
+      {
+        "type": "mcq",
+        "prompt": "WHERE district IN ('California', 'Nagasaki') is equivalent to:",
+        "choices": [
+          "WHERE district = 'California' AND district = 'Nagasaki'",
+          "WHERE district BETWEEN 'California' AND 'Nagasaki'",
+          "WHERE district = 'California' OR district = 'Nagasaki'",
+          "WHERE district LIKE 'California%Nagasaki'"
+        ],
+        "correct": 2,
+        "explanation": "IN remplace plusieurs OR."
+      },
+      {
+        "type": "mcq",
+        "prompt": "SELECT title FROM film WHERE rating NOT IN ('PG'); returns:",
+        "choices": [
+          "Films with a NULL rating only",
+          "All films whose rating is not PG",
+          "No film",
+          "Only PG films"
+        ],
+        "correct": 1,
+        "explanation": "NOT IN = aucune valeur de la liste."
+      },
+      {
+        "type": "matching",
+        "prompt": "Match each LIKE pattern with its meaning.",
+        "pairs": [
+          [
+            "'J%'",
+            "starts with J"
+          ],
+          [
+            "'%B%'",
+            "contains B"
+          ],
+          [
+            "'%A'",
+            "ends with A"
+          ],
+          [
+            "'_C%'",
+            "second character is C"
+          ]
+        ],
+        "explanation": "% = 0 ou plusieurs caractères ; _ = un seul."
+      },
+      {
+        "type": "mcq",
+        "prompt": "In LIKE, what does % stand for?",
+        "choices": [
+          "A percentage",
+          "Exactly one character",
+          "A digit",
+          "Zero or many characters"
+        ],
+        "correct": 3,
+        "explanation": "_ = exactement un caractère."
+      },
+      {
+        "type": "mcq",
+        "prompt": "In LIKE, what does _ stand for?",
+        "choices": [
+          "An underscore only",
+          "Exactly one character",
+          "Zero or many characters",
+          "A space"
+        ],
+        "correct": 1,
+        "explanation": "'__A%' = 3e caractère A."
+      },
+      {
+        "type": "type_answer",
+        "prompt": "Complete: SELECT title FROM film WHERE title LIKE ___ ; to find the titles whose THIRD letter is A (write the pattern with its quotes).",
+        "accept": [
+          "'__A%'",
+          "\"__A%\""
+        ],
+        "placeholder": "'pattern'",
+        "explanation": "Deux _ puis A puis %."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which title matches LIKE '_C%'?",
+        "choices": [
+          "ACE GOLDFINGER",
+          "ROCKY WAR",
+          "CHAMBER ITALIAN",
+          "BEAST HUNCHBACK"
+        ],
+        "correct": 0,
+        "explanation": "1 caractère (A), puis C."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which title does NOT match LIKE '%R'?",
+        "choices": [
+          "GOLD RIVER",
+          "ACADEMY DINOSAUR",
+          "RIVER OUTLAW",
+          "ROCKY WAR"
+        ],
+        "correct": 2,
+        "explanation": "'%R' = finit par R ; RIVER OUTLAW finit par W."
+      },
+      {
+        "type": "mcq",
+        "prompt": "'Films which have GOLD in their title' uses:",
+        "choices": [
+          "title LIKE 'GOLD%'",
+          "title LIKE '%GOLD%'",
+          "title LIKE '%GOLD'",
+          "title = 'GOLD'"
+        ],
+        "correct": 1,
+        "explanation": "« contient » = % des deux côtés."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Titles: RIVER OUTLAW (0.99), ROCKY WAR (4.99), ACADEMY DINOSAUR (0.99). Which rows does WHERE title LIKE 'R%' AND rental_rate = 4.99 return?",
+        "choices": [
+          "RIVER OUTLAW, ROCKY WAR, ACADEMY DINOSAUR",
+          "All three",
+          "RIVER OUTLAW, ROCKY WAR",
+          "ROCKY WAR"
+        ],
+        "correct": 3,
+        "explanation": "AND : les deux conditions."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Same rows. Which rows does WHERE title LIKE 'R%' OR rental_rate = 0.99 return?",
+        "choices": [
+          "RIVER OUTLAW",
+          "ROCKY WAR",
+          "RIVER OUTLAW, ROCKY WAR",
+          "All three"
+        ],
+        "correct": 3,
+        "explanation": "OR : au moins une condition."
+      },
+      {
+        "type": "mcq",
+        "prompt": "How is WHERE rating = 'G' OR rating = 'PG' AND length > 100 evaluated?",
+        "choices": [
+          "It is a syntax error",
+          "(rating = 'G' OR rating = 'PG') AND length > 100",
+          "rating = 'G' OR (rating = 'PG' AND length > 100)",
+          "Left to right"
+        ],
+        "correct": 2,
+        "explanation": "AND est prioritaire sur OR : parenthèses nécessaires."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which condition finds employees with no department?",
+        "choices": [
+          "WHERE dept_id IS NULL",
+          "WHERE dept_id = NULL",
+          "WHERE dept_id = ''",
+          "WHERE dept_id = 0"
+        ],
+        "correct": 0,
+        "explanation": "= NULL donne UNKNOWN : aucune ligne."
+      },
+      {
+        "type": "mcq",
+        "prompt": "The slide says EXISTS 'checks whether an attribute has a value, opposite of IS NULL'. Which operator really does that?",
+        "choices": [
+          "IN",
+          "IS NOT NULL",
+          "EXISTS",
+          "LIKE '%'"
+        ],
+        "correct": 1,
+        "explanation": "EXISTS teste si une sous-requête renvoie au moins une ligne."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What is the default sort order of ORDER BY?",
+        "choices": [
+          "Random",
+          "Insertion order",
+          "Descending",
+          "Ascending"
+        ],
+        "correct": 3,
+        "explanation": "DESC pour l'ordre décroissant."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Where is DESC written?",
+        "choices": [
+          "Before ORDER BY",
+          "After SELECT",
+          "After the column name: ORDER BY Company DESC",
+          "Before the column name: ORDER BY DESC Company"
+        ],
+        "correct": 2,
+        "explanation": "Syntaxe : ORDER BY col DESC."
+      },
+      {
+        "type": "mcq",
+        "prompt": "SELECT Company, OrderNumber FROM Orders ORDER BY 2; sorts by:",
+        "choices": [
+          "The 2nd row",
+          "OrderNumber, the 2nd column of the SELECT",
+          "Nothing: 2 is invalid",
+          "Company"
+        ],
+        "correct": 1,
+        "explanation": "Tri par position."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Orders: Sega 3412, ABC Shop 5678, W3Schools 6798, W3Schools 2312. What is the FIRST row of ORDER BY Company DESC?",
+        "choices": [
+          "W3Schools 2312 always",
+          "ABC Shop 5678",
+          "Sega 3412",
+          "A W3Schools row"
+        ],
+        "correct": 3,
+        "explanation": "Z → A ; l'ordre entre les deux W3Schools n'est pas garanti."
+      },
+      {
+        "type": "order_steps",
+        "prompt": "Order the clauses as they must be WRITTEN.",
+        "steps": [
+          "SELECT",
+          "FROM",
+          "WHERE",
+          "ORDER BY"
+        ],
+        "explanation": "ORDER BY toujours en dernier."
+      },
+      {
+        "type": "order_steps",
+        "prompt": "Order the clauses as the DBMS EXECUTES them.",
+        "steps": [
+          "FROM",
+          "WHERE",
+          "SELECT",
+          "ORDER BY"
+        ],
+        "explanation": "On prend la table, filtre les lignes, choisit les colonnes, trie."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Table film. Find films with PG, G or PG-13 rating (all columns).",
+        "hint": "3 lines: SELECT / FROM / WHERE (use IN, keep the order PG, G, PG-13)",
+        "steps": [
+          [
+            "SELECT *"
+          ],
+          [
+            "FROM film"
+          ],
+          [
+            "WHERE rating IN ('PG', 'G', 'PG-13');",
+            "WHERE rating IN ('PG', 'G', 'PG-13')",
+            "WHERE rating IN (\"PG\", \"G\", \"PG-13\");",
+            "WHERE rating IN (\"PG\", \"G\", \"PG-13\")"
+          ]
+        ],
+        "explanation": "Exercice 1 de la Lecture 19."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Table film. Find films with rental rate less than 3.00 (all columns).",
+        "hint": "3 lines: SELECT / FROM / WHERE",
+        "steps": [
+          [
+            "SELECT *"
+          ],
+          [
+            "FROM film"
+          ],
+          [
+            "WHERE rental_rate < 3.00;",
+            "WHERE rental_rate < 3.00",
+            "WHERE rental_rate < 3;",
+            "WHERE rental_rate < 3"
+          ]
+        ],
+        "explanation": "Exercice 2."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Table film. Find films whose replacement cost is in the range 10.00 to 20.00 (all columns).",
+        "hint": "3 lines: SELECT / FROM / WHERE … BETWEEN …",
+        "steps": [
+          [
+            "SELECT *"
+          ],
+          [
+            "FROM film"
+          ],
+          [
+            "WHERE replacement_cost BETWEEN 10.00 AND 20.00;",
+            "WHERE replacement_cost BETWEEN 10.00 AND 20.00",
+            "WHERE replacement_cost BETWEEN 10 AND 20;",
+            "WHERE replacement_cost BETWEEN 10 AND 20",
+            "WHERE replacement_cost >= 10.00 AND replacement_cost <= 20.00;",
+            "WHERE replacement_cost >= 10.00 AND replacement_cost <= 20.00"
+          ]
+        ],
+        "explanation": "Exercice 3 : BETWEEN est inclusif."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Table film. Find films which have GOLD in their title and a length less than 100. Display only title and length.",
+        "hint": "3 lines: SELECT title, length / FROM / WHERE … LIKE … AND …",
+        "steps": [
+          [
+            "SELECT title, length"
+          ],
+          [
+            "FROM film"
+          ],
+          [
+            "WHERE title LIKE '%GOLD%' AND length < 100;",
+            "WHERE title LIKE '%GOLD%' AND length < 100",
+            "WHERE title LIKE \"%GOLD%\" AND length < 100;",
+            "WHERE title LIKE \"%GOLD%\" AND length < 100",
+            "WHERE length < 100 AND title LIKE '%GOLD%';",
+            "WHERE length < 100 AND title LIKE '%GOLD%'",
+            "WHERE length < 100 AND title LIKE \"%GOLD%\";",
+            "WHERE length < 100 AND title LIKE \"%GOLD%\""
+          ]
+        ],
+        "explanation": "Exercice 4 : « contient » = '%GOLD%'."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Table film. Display all the records ordered by running time (length).",
+        "hint": "3 lines: SELECT / FROM / ORDER BY",
+        "steps": [
+          [
+            "SELECT *"
+          ],
+          [
+            "FROM film"
+          ],
+          [
+            "ORDER BY length;",
+            "ORDER BY length",
+            "ORDER BY length ASC;",
+            "ORDER BY length ASC"
+          ]
+        ],
+        "explanation": "Exercice 5 : ASC par défaut."
+      },
+      {
+        "type": "mcq",
+        "prompt": "The slide writes SELECT title FROM film WHERE tile like 'J%'; What is wrong?",
+        "choices": [
+          "The column is title, not tile",
+          "like must be uppercase",
+          "'J%' must be \"J%\"",
+          "Nothing"
+        ],
+        "correct": 0,
+        "explanation": "Coquille de la slide."
+      }
+    ],
+    "flashcards": [
+      {
+        "front": "Squelette d'une requête",
+        "back": "SELECT [DISTINCT] cols FROM t [WHERE cond] [ORDER BY col [DESC]]; — exécution : FROM → WHERE → SELECT → ORDER BY."
+      },
+      {
+        "front": "DISTINCT",
+        "back": "Par défaut SELECT garde les doublons ; DISTINCT n'en garde qu'un."
+      },
+      {
+        "front": "Arithmétique",
+        "back": "+ − * / ; * et / avant + et − : rental_rate+10*12 ≠ (rental_rate+10)*12."
+      },
+      {
+        "front": "Alias",
+        "back": "col AS alias ; AS facultatif ; 'new rate' entre apostrophes si espace."
+      },
+      {
+        "front": "Opérateurs WHERE",
+        "back": "= <> > < >= <= ; BETWEEN a AND b (inclusif) ; IN (…) ; LIKE ; IS NULL ; AND, OR, NOT."
+      },
+      {
+        "front": "LIKE",
+        "back": "% = zéro ou plusieurs caractères ; _ = exactement un. 'J%' commence, '%A' finit, '%B%' contient, '_C%' 2e lettre C."
+      },
+      {
+        "front": "AND / OR",
+        "back": "AND évalué avant OR → parenthèses : (a OR b) AND c."
+      },
+      {
+        "front": "NULL",
+        "back": "IS NULL / IS NOT NULL, jamais = NULL."
+      },
+      {
+        "front": "ORDER BY",
+        "back": "ASC par défaut ; col DESC ; ORDER BY 2 = 2e colonne du SELECT ; toujours en dernier."
+      }
+    ],
+    "lesson": "# Database Design — Week 12 · SQL 3 : SELECT, WHERE, LIKE, ORDER BY\n\n**Cours** : **Lecture 19**, *Structured Query Language (SQL) – 3* : les\n**requêtes** (**queries**). **SELECT … FROM**, **DISTINCT**, les **expressions\narithmétiques**, les **alias** (AS), **WHERE** avec les opérateurs de\ncomparaison, **BETWEEN … AND**, **IN / NOT IN**, **LIKE** (`%` et `_`),\n**AND / OR**, puis **ORDER BY** (ASC, DESC, par position). Les exemples\nutilisent la base d'exemple **sakila** de MySQL (`USE sakila;`), surtout la\ntable **film**.\n\n> **En bref.** **Toute requête commence par SELECT** : `SELECT colonnes FROM\n> table [WHERE condition] [ORDER BY colonne [DESC]];`. `*` = toutes les\n> colonnes. Par défaut, SQL **garde les doublons** ; **DISTINCT** les\n> supprime. **WHERE** filtre les **lignes** (=, <>, >, <, >=, <=, BETWEEN,\n> IN, LIKE, IS NULL, AND, OR, NOT). **BETWEEN a AND b** est **inclusif**.\n> **LIKE** : **`%`** = **zéro ou plusieurs** caractères, **`_`** = **un seul**\n> caractère. **ORDER BY** trie en **ascendant par défaut** ; **DESC** inverse.\n> Textes et dates **entre apostrophes**.\n\n---\n\n## 1. La structure d'une requête\n\n```sql\nSELECT    column_name(s)      -- 3. quelles colonnes afficher\nFROM      table_name          -- 1. dans quelle table\nWHERE     condition(s)        -- 2. quelles lignes garder\nORDER BY  column_name [DESC]; -- 4. dans quel ordre\n```\n\n```flowchart\n{\n  \"title\": \"On ÉCRIT SELECT en premier, mais le SGBD l'EXÉCUTE dans cet ordre.\",\n  \"nodes\": [\n    { \"id\": \"f\", \"kind\": \"process\", \"label\": \"1. FROM film\\n(prendre la table)\" },\n    { \"id\": \"w\", \"kind\": \"process\", \"label\": \"2. WHERE rental_rate < 3\\n(garder certaines lignes)\" },\n    { \"id\": \"s\", \"kind\": \"process\", \"label\": \"3. SELECT title, rental_rate\\n(garder certaines colonnes, calculs, alias)\" },\n    { \"id\": \"d\", \"kind\": \"process\", \"label\": \"   DISTINCT\\n(supprimer les doublons)\" },\n    { \"id\": \"o\", \"kind\": \"process\", \"label\": \"4. ORDER BY rental_rate DESC\\n(trier)\" },\n    { \"id\": \"e\", \"kind\": \"end\", \"label\": \"Result set\" }\n  ],\n  \"edges\": [ { \"from\": \"f\", \"to\": \"w\" }, { \"from\": \"w\", \"to\": \"s\" }, { \"from\": \"s\", \"to\": \"d\" }, { \"from\": \"d\", \"to\": \"o\" }, { \"from\": \"o\", \"to\": \"e\" } ]\n}\n```\n\n- **SELECT, FROM, WHERE…** peuvent s'écrire en **minuscules** (SQL n'est pas\n  sensible à la casse).\n- Lien avec l'algèbre (W9) : **WHERE = σ**, **SELECT colonnes = ∏**.\n\n## 2. SELECT : colonnes, *, DISTINCT\n\n| Requête | Effet |\n|---|---|\n| `SELECT first_name, last_name FROM customer;` | **certaines** colonnes |\n| `SELECT * FROM customer;` | **toutes** les colonnes : affiche la table entière |\n| `SELECT address FROM employee;` | **toutes** les lignes, **doublons compris** |\n| `SELECT DISTINCT address FROM employee;` | chaque valeur **une seule fois** |\n\n```diagram\n{\n  \"title\": \"Par défaut, SELECT garde les doublons (6 lignes). DISTINCT n'en garde qu'un de chaque (4 lignes).\",\n  \"nodes\": [\n    { \"id\": \"a\", \"x\": 130, \"y\": 30, \"shape\": \"table\", \"size\": 11, \"label\": \"SELECT address (6 lignes)\", \"rows\": [[\"address\"],[\"CHERAS\"],[\"BANGI\"],[\"BANGI\"],[\"AMPANG\"],[\"BANGI\"],[\"KAJANG\"]], \"mark\": [2,3,5], \"cols\": [110] },\n    { \"id\": \"b\", \"x\": 470, \"y\": 30, \"shape\": \"table\", \"size\": 11, \"label\": \"SELECT DISTINCT address (4)\", \"rows\": [[\"address\"],[\"CHERAS\"],[\"BANGI\"],[\"AMPANG\"],[\"KAJANG\"]], \"cols\": [190] }\n  ],\n  \"edges\": [ { \"from\": \"a\", \"to\": \"b\", \"label\": \"DISTINCT\" } ]\n}\n```\n\nExercice de la slide (sakila) : `SELECT rating FROM film;` affiche **1000**\nlignes (une par film) ; `SELECT DISTINCT rating FROM film;` n'affiche que\nles **5** classifications : **G, PG, PG-13, R, NC-17**.\n\n## 3. Expressions arithmétiques et alias\n\nOpérateurs : **+** (add), **−** (subtract), **\\*** (multiply), **/**\n(divide), sur des nombres et des dates. **Priorité habituelle** : `*` et `/`\n**avant** `+` et `−` ; les **parenthèses** changent l'ordre.\n\n| Requête (film, rental_rate = 0.99) | Calcul | Résultat |\n|---|---|---|\n| `SELECT film_id, rental_rate, rental_rate+10 FROM film;` | 0.99 + 10 | **10.99** |\n| `SELECT film_id, rental_rate, rental_rate+10*12 FROM film;` | 0.99 + **120** | **120.99** |\n| `SELECT film_id, rental_rate, (rental_rate+10)*12 FROM film;` | **10.99** × 12 | **131.88** |\n\nUn **alias** renomme une colonne **dans le résultat** (pas dans la table) :\n\n```sql\nSELECT film_id, rental_rate, rental_rate+10 AS new_rate   FROM film;  -- AS + nom simple\nSELECT film_id, rental_rate, rental_rate+10 'new rate'    FROM film;  -- AS facultatif\nSELECT film_id, rental_rate, rental_rate+10 AS 'new rate' FROM film;  -- apostrophes si espace\n```\n\n> Sans alias, la colonne calculée s'appelle littéralement\n> **`rental_rate+10`**. Un alias qui contient un **espace** doit être **entre\n> apostrophes** (ou guillemets). Équivalent algèbre : **ρ**.\n\n## 4. WHERE : filtrer les lignes\n\n```sql\nSELECT column_name(s) FROM table_name WHERE condition(s);\n```\n\nUne condition combine des **colonnes**, des **expressions**, des\n**constantes** et un **opérateur**. Elle vaut **TRUE**, **FALSE** ou\n**UNKNOWN** (quand un NULL est en jeu) ; seules les lignes **TRUE** sont\ngardées.\n\n| Opérateur | Sens | Exemple |\n|---|---|---|\n| **=** | égal | `WHERE customer_id = 1` |\n| **<>** | différent (aussi `!=`) | `WHERE rating <> 'G'` |\n| **>  <  >=  <=** | comparaisons | `WHERE customer_id <= 10` |\n| **BETWEEN … AND …** | dans un intervalle **inclusif** | `WHERE replacement_cost BETWEEN 9.00 AND 12.00` |\n| **LIKE** | correspond à un **motif** | `WHERE title LIKE 'J%'` |\n| **IN (liste)** | égal à **une des** valeurs | `WHERE district IN ('California', 'Nagasaki')` |\n| **IS NULL** | la valeur est **NULL** | `WHERE dept_id IS NULL` |\n| **AND / OR / NOT** | combiner | `WHERE title LIKE 'R%' AND rental_rate = 2.99` |\n\n- **Textes** et **dates** : **entre apostrophes** (`'JOHN'`,\n  `'2006-02-15'`) ; **nombres** : **sans** (`3000`).\n- `WHERE salary <= 3000`, `WHERE empname = 'JOHN'`.\n\n### BETWEEN … AND … (inclusif)\n\n```sql\nSELECT film_id, title, replacement_cost FROM film\nWHERE replacement_cost BETWEEN 9.00 AND 12.00;\n-- = WHERE replacement_cost >= 9.00 AND replacement_cost <= 12.00\n```\n\nLes **deux bornes sont incluses**. Les valeurs peuvent être des **nombres**,\ndes **textes** ou des **dates**. La **plus petite borne d'abord** :\n`BETWEEN 12 AND 9` ne renvoie **rien**.\n\n### IN et NOT IN\n\n```sql\nSELECT address_id FROM address WHERE district IN ('California', 'Nagasaki');\n-- équivaut à :\nSELECT address_id FROM address WHERE district = 'California' OR district = 'Nagasaki';\n\nSELECT title FROM film WHERE rating NOT IN ('PG');   -- tous sauf PG\n```\n\nIN **remplace plusieurs OR** et marche avec des **textes** comme avec des\n**nombres**.\n\n### LIKE : recherche par motif\n\n| Joker | Signifie | Exemple | Trouve |\n|---|---|---|---|\n| **%** | **zéro ou plusieurs** caractères | `LIKE 'J%'` | titres qui **commencent** par J |\n| | | `LIKE '%B%'` | titres qui **contiennent** B |\n| | | `LIKE '%A'` | titres qui **finissent** par A |\n| **_** | **exactement un** caractère | `LIKE '_C%'` | **2e** lettre = C |\n| | | `LIKE '__A%'` | **3e** lettre = A |\n\n```diagram\n{\n  \"title\": \"LIKE '_C%' sur « ACE GOLDFINGER » : _ consomme exactement 1 caractère, puis C, puis % consomme tout le reste (même rien).\",\n  \"nodes\": [\n    { \"id\": \"t\", \"x\": 360, \"y\": 40, \"shape\": \"table\", \"size\": 13, \"label\": \"'ACE GOLDFINGER' LIKE '_C%' → TRUE\", \"rows\": [[\"A\",\"C\",\"E\",\" \",\"G\",\"O\",\"L\",\"D\",\"F\",\"I\",\"N\",\"G\",\"E\",\"R\"],[\"_\",\"C\",\"%\",\"%\",\"%\",\"%\",\"%\",\"%\",\"%\",\"%\",\"%\",\"%\",\"%\",\"%\"]], \"mark\": [1], \"cols\": [34,34,34,34,34,34,34,34,34,34,34,34,34,34] }\n  ],\n  \"edges\": []\n}\n```\n\n> **Pièges :**\n> - sans joker, `LIKE 'GOLD'` équivaut à `= 'GOLD'` ;\n> - `'%R'` = **finit** par R : ACADEMY DINOSAUR, GOLD RIVER et ROCKY WAR\n>   sont trouvés (on regarde la **dernière** lettre du titre entier) ;\n> - `'R%'` = **commence** par R : RIVER OUTLAW, ROCKY WAR ;\n> - en MySQL, LIKE **ignore la casse** par défaut.\n\n### AND, OR (et les parenthèses)\n\n| Opérateur | Vrai si… |\n|---|---|\n| **AND** | **les deux** conditions sont vraies |\n| **OR** | **au moins une** condition est vraie |\n\n```sql\nSELECT title, rental_rate FROM film WHERE title LIKE 'R%' AND rental_rate = 2.99;  -- les deux\nSELECT title, rental_rate FROM film WHERE title LIKE 'R%' OR  rental_rate = 2.99;  -- l'une ou l'autre\n```\n\n> **AND est évalué avant OR.** `WHERE rating = 'G' OR rating = 'PG' AND length\n> > 100` se lit `rating = 'G' OR (rating = 'PG' AND length > 100)` : tous les\n> films G, même courts ! Pour « G ou PG, **et** plus de 100 min », il faut\n> des **parenthèses** : `WHERE (rating = 'G' OR rating = 'PG') AND length >\n> 100`.\n\n### NULL\n\n`= NULL` ne marche **jamais** (le résultat est UNKNOWN, aucune ligne) : on\nécrit **`IS NULL`** / **`IS NOT NULL`**.\n\n> **Erreur de la slide :** « EXISTS — Check whether an attribute has a\n> value. Opposite of IS NULL ». C'est **IS NOT NULL** qui fait cela.\n> **EXISTS** teste si une **sous-requête** renvoie au moins une ligne\n> (semi-jointure ⋉).\n\n## 5. ORDER BY : trier\n\n```sql\nSELECT Company, OrderNumber FROM Orders ORDER BY Company;       -- A → Z (ASC par défaut)\nSELECT Company, OrderNumber FROM Orders ORDER BY Company DESC;  -- Z → A\nSELECT Company, OrderNumber FROM Orders ORDER BY 2;             -- par la 2e colonne du SELECT\n```\n\n```diagram\n{\n  \"title\": \"Table Orders triée de trois façons. ORDER BY 2 = la 2e colonne du SELECT (OrderNumber).\",\n  \"nodes\": [\n    { \"id\": \"o\", \"x\": 110, \"y\": 30, \"shape\": \"table\", \"size\": 11, \"label\": \"Orders\", \"rows\": [[\"Company\",\"OrderNumber\"],[\"Sega\",\"3412\"],[\"ABC Shop\",\"5678\"],[\"W3Schools\",\"6798\"],[\"W3Schools\",\"2312\"]], \"cols\": [80,95] },\n    { \"id\": \"a\", \"x\": 330, \"y\": 30, \"shape\": \"table\", \"size\": 11, \"label\": \"ORDER BY Company\", \"rows\": [[\"Company\",\"OrderNumber\"],[\"ABC Shop\",\"5678\"],[\"Sega\",\"3412\"],[\"W3Schools\",\"2312\"],[\"W3Schools\",\"6798\"]], \"cols\": [80,95] },\n    { \"id\": \"d\", \"x\": 550, \"y\": 30, \"shape\": \"table\", \"size\": 11, \"label\": \"ORDER BY Company DESC\", \"rows\": [[\"Company\",\"OrderNumber\"],[\"W3Schools\",\"6798\"],[\"W3Schools\",\"2312\"],[\"Sega\",\"3412\"],[\"ABC Shop\",\"5678\"]], \"cols\": [80,95] },\n    { \"id\": \"n\", \"x\": 770, \"y\": 30, \"shape\": \"table\", \"size\": 11, \"label\": \"ORDER BY 2\", \"rows\": [[\"Company\",\"OrderNumber\"],[\"W3Schools\",\"2312\"],[\"Sega\",\"3412\"],[\"ABC Shop\",\"5678\"],[\"W3Schools\",\"6798\"]], \"cols\": [80,95] }\n  ],\n  \"edges\": []\n}\n```\n\n- **ASC** (ascendant) est la valeur **par défaut** ; **DESC** pour\n  descendant, à mettre **après le nom de la colonne**.\n- **Plusieurs critères** : `ORDER BY salary DESC, emp_name` (par salaire\n  décroissant, puis par nom en cas d'égalité).\n- **ORDER BY** est **toujours la dernière** clause.\n\n> Dans les deux tris par Company, l'ordre des deux lignes **W3Schools** n'est\n> pas garanti : SQL ne trie que sur la colonne demandée.\n\n## 6. Corrigé de l'exercice (table film, sakila)\n\n| # | Énoncé | Requête |\n|---|---|---|\n| 1 | films classés **PG, G ou PG-13** | `SELECT * FROM film WHERE rating IN ('PG', 'G', 'PG-13');` |\n| 2 | **rental rate < 3.00** | `SELECT * FROM film WHERE rental_rate < 3.00;` |\n| 3 | **replacement cost** entre **10.00 et 20.00** | `SELECT * FROM film WHERE replacement_cost BETWEEN 10.00 AND 20.00;` |\n| 4 | **GOLD** dans le titre **et** durée **< 100** min ; afficher **title** et **length** | `SELECT title, length FROM film WHERE title LIKE '%GOLD%' AND length < 100;` |\n| 5 | tous les films **triés par durée** | `SELECT * FROM film ORDER BY length;` |\n\n> Le n° 1 s'écrit aussi `WHERE rating = 'PG' OR rating = 'G' OR rating =\n> 'PG-13'`. Le n° 4 : « **has GOLD in its title** » = **contient** →\n> `'%GOLD%'` (pas `'GOLD%'`, qui veut dire « commence par »).\n\n> **Coquille de la slide :** `WHERE tile like 'J%'` → la colonne s'appelle\n> **title**.\n\n---\n\n## Pièges d'exam\n\n- Toute requête : **SELECT … FROM …** ; ORDER BY en **dernier**.\n- SELECT garde les **doublons** ; **DISTINCT** les retire.\n- `rental_rate+10*12` ≠ `(rental_rate+10)*12` : **\\*** avant **+**.\n- Alias avec espace → **entre apostrophes** ; AS est facultatif.\n- **BETWEEN** est **inclusif** (les deux bornes) ; petite borne d'abord.\n- **IN** = plusieurs OR ; **NOT IN** = aucun de la liste.\n- **%** = 0 ou plusieurs caractères, **_** = exactement 1. « contient » =\n  `'%X%'`, « commence par » = `'X%'`, « finit par » = `'%X'`.\n- **AND avant OR** : mettre des **parenthèses**.\n- **IS NULL**, jamais `= NULL`.\n- **'texte'** entre apostrophes, **nombres** sans.\n- ASC par défaut, **DESC** après la colonne ; `ORDER BY 2` = 2e colonne du\n  SELECT.\n\n## À retenir\n\n```sql\nSELECT [DISTINCT] col1, col2 * 12 AS alias\nFROM   table\nWHERE  col BETWEEN a AND b  AND  col2 IN ('x', 'y')  OR  col3 LIKE '_A%'\nORDER BY col1 DESC, 2;\n```\n"
+  },
+  {
+    "name": "SQL — révision exam",
+    "key": "school-db-sql",
+    "color": "violet",
+    "parent": "school-db",
+    "questions": [],
+    "exercises": [
+      {
+        "type": "write_algorithm",
+        "prompt": "Table film(film_id, title, rating, rental_rate, length, replacement_cost) from the lesson. Display the different ratings, without duplicates.",
+        "hint": "2 lines: SELECT DISTINCT … / FROM …",
+        "steps": [
+          [
+            "SELECT DISTINCT rating"
+          ],
+          [
+            "FROM film;",
+            "FROM film"
+          ]
+        ],
+        "explanation": "5 lignes : PG, G, NC-17, R, PG-13."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Table film(film_id, title, rating, rental_rate, length, replacement_cost) from the lesson. Display title and length of the films longer than 120 minutes.",
+        "hint": "3 lines: SELECT / FROM / WHERE",
+        "steps": [
+          [
+            "SELECT title, length"
+          ],
+          [
+            "FROM film"
+          ],
+          [
+            "WHERE length > 120;",
+            "WHERE length > 120"
+          ]
+        ],
+        "explanation": "Une comparaison simple sur un nombre (sans apostrophes)."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Table film(film_id, title, rating, rental_rate, length, replacement_cost) from the lesson. Display the titles of the films rated G or PG, using IN (in that order).",
+        "hint": "3 lines: SELECT / FROM / WHERE … IN …",
+        "steps": [
+          [
+            "SELECT title"
+          ],
+          [
+            "FROM film"
+          ],
+          [
+            "WHERE rating IN ('G', 'PG');",
+            "WHERE rating IN ('G', 'PG')",
+            "WHERE rating IN (\"G\", \"PG\");",
+            "WHERE rating IN (\"G\", \"PG\")",
+            "WHERE rating = 'G' OR rating = 'PG';",
+            "WHERE rating = 'G' OR rating = 'PG'",
+            "WHERE rating = \"G\" OR rating = \"PG\";",
+            "WHERE rating = \"G\" OR rating = \"PG\""
+          ]
+        ],
+        "explanation": "IN remplace plusieurs OR."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Table film(film_id, title, rating, rental_rate, length, replacement_cost) from the lesson. Display the titles of the films that are NOT rated R.",
+        "hint": "3 lines: SELECT / FROM / WHERE",
+        "steps": [
+          [
+            "SELECT title"
+          ],
+          [
+            "FROM film"
+          ],
+          [
+            "WHERE rating <> 'R';",
+            "WHERE rating <> 'R'",
+            "WHERE rating <> \"R\";",
+            "WHERE rating <> \"R\"",
+            "WHERE rating != 'R';",
+            "WHERE rating != 'R'",
+            "WHERE rating != \"R\";",
+            "WHERE rating != \"R\"",
+            "WHERE rating NOT IN ('R');",
+            "WHERE rating NOT IN ('R')",
+            "WHERE rating NOT IN (\"R\");",
+            "WHERE rating NOT IN (\"R\")"
+          ]
+        ],
+        "explanation": "<> = différent."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Table film(film_id, title, rating, rental_rate, length, replacement_cost) from the lesson. Display the titles that start with the letter A.",
+        "hint": "3 lines: SELECT / FROM / WHERE … LIKE …",
+        "steps": [
+          [
+            "SELECT title"
+          ],
+          [
+            "FROM film"
+          ],
+          [
+            "WHERE title LIKE 'A%';",
+            "WHERE title LIKE 'A%'",
+            "WHERE title LIKE \"A%\";",
+            "WHERE title LIKE \"A%\""
+          ]
+        ],
+        "explanation": "ACADEMY DINOSAUR, ACE GOLDFINGER, ADAPTATION HOLES."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Table film(film_id, title, rating, rental_rate, length, replacement_cost) from the lesson. Display the titles that contain the word RIVER.",
+        "hint": "3 lines: SELECT / FROM / WHERE … LIKE …",
+        "steps": [
+          [
+            "SELECT title"
+          ],
+          [
+            "FROM film"
+          ],
+          [
+            "WHERE title LIKE '%RIVER%';",
+            "WHERE title LIKE '%RIVER%'",
+            "WHERE title LIKE \"%RIVER%\";",
+            "WHERE title LIKE \"%RIVER%\""
+          ]
+        ],
+        "explanation": "GOLD RIVER et RIVER OUTLAW : % des deux côtés."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Table film(film_id, title, rating, rental_rate, length, replacement_cost) from the lesson. Display the titles whose second letter is C.",
+        "hint": "3 lines: SELECT / FROM / WHERE … LIKE …",
+        "steps": [
+          [
+            "SELECT title"
+          ],
+          [
+            "FROM film"
+          ],
+          [
+            "WHERE title LIKE '_C%';",
+            "WHERE title LIKE '_C%'",
+            "WHERE title LIKE \"_C%\";",
+            "WHERE title LIKE \"_C%\""
+          ]
+        ],
+        "explanation": "_ = un caractère, puis C."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Table film(film_id, title, rating, rental_rate, length, replacement_cost) from the lesson. Display title and rental_rate of the films whose rental rate is between 2.99 and 4.99 (bounds included).",
+        "hint": "3 lines: SELECT / FROM / WHERE … BETWEEN …",
+        "steps": [
+          [
+            "SELECT title, rental_rate"
+          ],
+          [
+            "FROM film"
+          ],
+          [
+            "WHERE rental_rate BETWEEN 2.99 AND 4.99;",
+            "WHERE rental_rate BETWEEN 2.99 AND 4.99",
+            "WHERE rental_rate >= 2.99 AND rental_rate <= 4.99;",
+            "WHERE rental_rate >= 2.99 AND rental_rate <= 4.99"
+          ]
+        ],
+        "explanation": "BETWEEN inclut les deux bornes."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Table film(film_id, title, rating, rental_rate, length, replacement_cost) from the lesson. Display the titles of the films rated G or PG that last more than 100 minutes.",
+        "hint": "3 lines; mind the parentheses",
+        "steps": [
+          [
+            "SELECT title"
+          ],
+          [
+            "FROM film"
+          ],
+          [
+            "WHERE (rating = 'G' OR rating = 'PG') AND length > 100;",
+            "WHERE (rating = 'G' OR rating = 'PG') AND length > 100",
+            "WHERE (rating = \"G\" OR rating = \"PG\") AND length > 100;",
+            "WHERE (rating = \"G\" OR rating = \"PG\") AND length > 100",
+            "WHERE rating IN ('G', 'PG') AND length > 100;",
+            "WHERE rating IN ('G', 'PG') AND length > 100",
+            "WHERE rating IN (\"G\", \"PG\") AND length > 100;",
+            "WHERE rating IN (\"G\", \"PG\") AND length > 100",
+            "WHERE length > 100 AND (rating = 'G' OR rating = 'PG');",
+            "WHERE length > 100 AND (rating = 'G' OR rating = 'PG')",
+            "WHERE length > 100 AND (rating = \"G\" OR rating = \"PG\");",
+            "WHERE length > 100 AND (rating = \"G\" OR rating = \"PG\")"
+          ]
+        ],
+        "explanation": "JUMANJI BLADE, BREAKFAST GOLDFINGER. Sans parenthèses, ACE GOLDFINGER (48 min) serait inclus."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Table film(film_id, title, rating, rental_rate, length, replacement_cost) from the lesson. Display title and length of all films, longest first.",
+        "hint": "3 lines: SELECT / FROM / ORDER BY",
+        "steps": [
+          [
+            "SELECT title, length"
+          ],
+          [
+            "FROM film"
+          ],
+          [
+            "ORDER BY length DESC;",
+            "ORDER BY length DESC"
+          ]
+        ],
+        "explanation": "DESC après la colonne."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Table film(film_id, title, rating, rental_rate, length, replacement_cost) from the lesson. Display title and rental_rate + 1 named new_rate.",
+        "hint": "2 lines: SELECT … AS … / FROM",
+        "steps": [
+          [
+            "SELECT title, rental_rate + 1 AS new_rate"
+          ],
+          [
+            "FROM film;",
+            "FROM film"
+          ]
+        ],
+        "explanation": "Alias avec AS."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Tables employee(emp_id, emp_name, address, salary, dept_id) and department(dept_id, dept_name) from the lesson. Display the name and annual salary (salary * 12, alias annual) of the employees living in BANGI.",
+        "hint": "3 lines: SELECT / FROM / WHERE",
+        "steps": [
+          [
+            "SELECT emp_name, salary * 12 AS annual"
+          ],
+          [
+            "FROM employee"
+          ],
+          [
+            "WHERE address = 'BANGI';",
+            "WHERE address = 'BANGI'",
+            "WHERE address = \"BANGI\";",
+            "WHERE address = \"BANGI\""
+          ]
+        ],
+        "explanation": "Siti 42000, Ravi 72000, Nora 48000."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Tables employee(emp_id, emp_name, address, salary, dept_id) and department(dept_id, dept_name) from the lesson. Display the names of the employees who have no department.",
+        "hint": "3 lines: SELECT / FROM / WHERE",
+        "steps": [
+          [
+            "SELECT emp_name"
+          ],
+          [
+            "FROM employee"
+          ],
+          [
+            "WHERE dept_id IS NULL;",
+            "WHERE dept_id IS NULL"
+          ]
+        ],
+        "explanation": "Mei. Jamais = NULL."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Tables employee(emp_id, emp_name, address, salary, dept_id) and department(dept_id, dept_name) from the lesson. Display name and salary of all employees, highest salary first, then by name.",
+        "hint": "3 lines: SELECT / FROM / ORDER BY",
+        "steps": [
+          [
+            "SELECT emp_name, salary"
+          ],
+          [
+            "FROM employee"
+          ],
+          [
+            "ORDER BY salary DESC, emp_name;",
+            "ORDER BY salary DESC, emp_name",
+            "ORDER BY salary DESC, emp_name ASC;",
+            "ORDER BY salary DESC, emp_name ASC"
+          ]
+        ],
+        "explanation": "Ravi, John, Ali, Nora, Mei, Siti."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Tables employee(emp_id, emp_name, address, salary, dept_id) and department(dept_id, dept_name) from the lesson. Raise to 5000 the salary of employee E02.",
+        "hint": "3 lines: UPDATE / SET / WHERE",
+        "steps": [
+          [
+            "UPDATE employee"
+          ],
+          [
+            "SET salary = 5000"
+          ],
+          [
+            "WHERE emp_id = 'E02';",
+            "WHERE emp_id = 'E02'",
+            "WHERE emp_id = \"E02\";",
+            "WHERE emp_id = \"E02\""
+          ]
+        ],
+        "explanation": "Sans WHERE, tout le monde passerait à 5000."
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Tables employee(emp_id, emp_name, address, salary, dept_id) and department(dept_id, dept_name) from the lesson. Delete the employee E04.",
+        "hint": "2 lines: DELETE FROM … / WHERE …",
+        "steps": [
+          [
+            "DELETE FROM employee"
+          ],
+          [
+            "WHERE emp_id = 'E04';",
+            "WHERE emp_id = 'E04'",
+            "WHERE emp_id = \"E04\";",
+            "WHERE emp_id = \"E04\""
+          ]
+        ],
+        "explanation": "DELETE FROM table WHERE condition;"
+      },
+      {
+        "type": "write_algorithm",
+        "prompt": "Tables employee(emp_id, emp_name, address, salary, dept_id) and department(dept_id, dept_name) from the lesson. Insert department 5 named 'Legal' (both columns, without a column list).",
+        "hint": "2 lines: INSERT INTO … / VALUES …",
+        "steps": [
+          [
+            "INSERT INTO department"
+          ],
+          [
+            "VALUES (5, 'Legal');",
+            "VALUES (5, 'Legal')",
+            "VALUES (5, \"Legal\");",
+            "VALUES (5, \"Legal\")"
+          ]
+        ],
+        "explanation": "Sans liste : toutes les valeurs dans l'ordre."
+      },
+      {
+        "type": "type_answer",
+        "prompt": "Table film(film_id, title, rating, rental_rate, length, replacement_cost) from the lesson. How many rows does SELECT title FROM film WHERE rating IN ('PG', 'G', 'PG-13'); return?",
+        "accept": [
+          "6"
+        ],
+        "placeholder": "a number",
+        "explanation": "3 G + 1 PG + 2 PG-13 = 6."
+      },
+      {
+        "type": "type_answer",
+        "prompt": "Table film(film_id, title, rating, rental_rate, length, replacement_cost) from the lesson. How many rows does SELECT title FROM film WHERE rental_rate < 3.00; return?",
+        "accept": [
+          "4"
+        ],
+        "placeholder": "a number",
+        "explanation": "Deux à 0.99 et deux à 2.99."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Table film(film_id, title, rating, rental_rate, length, replacement_cost) from the lesson. What does SELECT title, length FROM film WHERE title LIKE '%GOLD%' AND length < 100; return?",
+        "choices": [
+          "ACE GOLDFINGER 48",
+          "ACE GOLDFINGER, GOLD RIVER, BREAKFAST GOLDFINGER",
+          "No row",
+          "GOLD RIVER 154"
+        ],
+        "correct": 0,
+        "explanation": "Les trois contiennent GOLD, mais seul ACE GOLDFINGER fait moins de 100 min."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Table film(film_id, title, rating, rental_rate, length, replacement_cost) from the lesson. Which titles does WHERE title LIKE '%R' return?",
+        "choices": [
+          "ROCKY WAR",
+          "RIVER OUTLAW, ROCKY WAR",
+          "ACADEMY DINOSAUR, ACE GOLDFINGER, GOLD RIVER, BREAKFAST GOLDFINGER, ROCKY WAR",
+          "GOLD RIVER, RIVER OUTLAW"
+        ],
+        "correct": 2,
+        "explanation": "'%R' = dernière lettre R ; RIVER OUTLAW finit par W."
+      },
+      {
+        "type": "type_answer",
+        "prompt": "Table film(film_id, title, rating, rental_rate, length, replacement_cost) from the lesson. How many rows does WHERE title LIKE '__A%' return? (ACADEMY DINOSAUR, ACE GOLDFINGER, ADAPTATION HOLES, BEAST HUNCHBACK, CHAMBER ITALIAN, GOLD RIVER, JUMANJI BLADE, RIVER OUTLAW, BREAKFAST GOLDFINGER, ROCKY WAR)",
+        "accept": [
+          "4"
+        ],
+        "placeholder": "a number",
+        "explanation": "ACADEMY, ADAPTATION, BEAST, CHAMBER : 3e lettre A."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Table film(film_id, title, rating, rental_rate, length, replacement_cost) from the lesson. G films: ACE GOLDFINGER (48 min), JUMANJI BLADE (121), BREAKFAST GOLDFINGER (123); PG: ACADEMY DINOSAUR (86). What does WHERE rating = 'G' OR rating = 'PG' AND length > 100 return?",
+        "choices": [
+          "All four",
+          "ACE GOLDFINGER, JUMANJI BLADE, BREAKFAST GOLDFINGER",
+          "ACADEMY DINOSAUR",
+          "JUMANJI BLADE, BREAKFAST GOLDFINGER"
+        ],
+        "correct": 1,
+        "explanation": "= rating = 'G' OR (rating = 'PG' AND length > 100) : tous les G, même courts."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Tables employee(emp_id, emp_name, address, salary, dept_id) and department(dept_id, dept_name) from the lesson. Salaries: Ali 4500, Siti 3500, Ravi 6000, Mei 3500, John 5200, Nora 4000. Which names does WHERE salary BETWEEN 3500 AND 4500 return?",
+        "choices": [
+          "Siti, Mei, Nora",
+          "Ali, Nora",
+          "Nora",
+          "Ali, Siti, Mei, Nora"
+        ],
+        "correct": 3,
+        "explanation": "Bornes incluses : 3500 et 4500 comptent."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Tables employee(emp_id, emp_name, address, salary, dept_id) and department(dept_id, dept_name) from the lesson. Mei's dept_id is NULL. What does SELECT emp_name FROM employee WHERE dept_id = NULL; return?",
+        "choices": [
+          "All employees",
+          "No row",
+          "Mei",
+          "An error in every DBMS"
+        ],
+        "correct": 1,
+        "explanation": "= NULL vaut UNKNOWN ; il faut IS NULL."
+      },
+      {
+        "type": "type_answer",
+        "prompt": "Tables employee(emp_id, emp_name, address, salary, dept_id) and department(dept_id, dept_name) from the lesson. address values: CHERAS, BANGI, BANGI, AMPANG, KAJANG, BANGI. How many rows does SELECT address FROM employee; return?",
+        "accept": [
+          "6"
+        ],
+        "placeholder": "a number",
+        "explanation": "Sans DISTINCT, les doublons restent."
+      },
+      {
+        "type": "mcq",
+        "prompt": "'Display all details of employees' translates to:",
+        "choices": [
+          "SELECT ALL FROM employee;",
+          "SELECT DETAILS FROM employee;",
+          "SELECT employee.*;",
+          "SELECT * FROM employee;"
+        ],
+        "correct": 3,
+        "explanation": "all details = *."
+      },
+      {
+        "type": "mcq",
+        "prompt": "'Display the different cities' translates to:",
+        "choices": [
+          "SELECT city FROM … ORDER BY city",
+          "SELECT UNIQUE KEY city FROM …",
+          "SELECT DISTINCT city FROM …",
+          "SELECT city <> city FROM …"
+        ],
+        "correct": 2,
+        "explanation": "different / unique values = DISTINCT."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which WHERE clause is syntactically WRONG?",
+        "choices": [
+          "WHERE hire_date = '2006-02-15'",
+          "WHERE salary <= 3000",
+          "WHERE emp_name = 'JOHN'",
+          "WHERE emp_name = JOHN"
+        ],
+        "correct": 3,
+        "explanation": "Un texte doit être entre apostrophes."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which query is correct?",
+        "choices": [
+          "SELECT title FROM film ORDER BY title WHERE length > 100;",
+          "FROM film SELECT title WHERE length > 100;",
+          "SELECT title FROM film WHERE length > 100 ORDER BY title;",
+          "SELECT title WHERE length > 100 FROM film;"
+        ],
+        "correct": 2,
+        "explanation": "Ordre : SELECT, FROM, WHERE, ORDER BY."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which query lists films whose rating is neither G nor PG?",
+        "choices": [
+          "SELECT title FROM film WHERE rating <> 'G' OR rating <> 'PG';",
+          "SELECT title FROM film WHERE rating NOT LIKE 'G' AND 'PG';",
+          "SELECT title FROM film WHERE rating NOT IN ('G', 'PG');",
+          "SELECT title FROM film WHERE NOT rating = ('G', 'PG');"
+        ],
+        "correct": 2,
+        "explanation": "<> 'G' OR <> 'PG' est toujours vrai ; il faudrait AND."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which pattern finds titles of exactly 4 characters?",
+        "choices": [
+          "LIKE '4%'",
+          "LIKE '_%_%'",
+          "LIKE '%%%%'",
+          "LIKE '____'"
+        ],
+        "correct": 3,
+        "explanation": "Quatre _ = quatre caractères exactement."
+      },
+      {
+        "type": "mcq",
+        "prompt": "emp_name is NOT NULL, emp_id is the primary key and dept_id references department. Which INSERT succeeds (departments 1-4 exist, E01-E06 exist)?",
+        "choices": [
+          "INSERT INTO employee (emp_id, dept_id) VALUES ('E07', 1);",
+          "INSERT INTO employee (emp_id, emp_name, dept_id) VALUES ('E07', 'Ana', 9);",
+          "INSERT INTO employee (emp_id, emp_name, dept_id) VALUES ('E07', 'Ana', 1);",
+          "INSERT INTO employee (emp_id, emp_name, dept_id) VALUES ('E01', 'Ana', 1);"
+        ],
+        "correct": 2,
+        "explanation": "Les autres violent NOT NULL, la PK et la FK."
+      },
+      {
+        "type": "mcq",
+        "prompt": "department.dept_name is UNIQUE and contains IT, HR, Finance, Sales. What happens with INSERT INTO department VALUES (5, 'IT');?",
+        "choices": [
+          "Rejected: 5 is not a valid id",
+          "Accepted",
+          "Rejected: 'IT' already exists in a UNIQUE column",
+          "Accepted, the old IT row is replaced"
+        ],
+        "correct": 2,
+        "explanation": "UNIQUE interdit deux valeurs identiques."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What does UPDATE employee SET salary = 0; do?",
+        "choices": [
+          "Sets every employee's salary to 0",
+          "Deletes the salary column",
+          "Sets only NULL salaries to 0",
+          "Nothing: WHERE is missing"
+        ],
+        "correct": 0,
+        "explanation": "Sans WHERE, toutes les lignes."
+      },
+      {
+        "type": "matching",
+        "prompt": "Match each relational algebra operation with its SQL equivalent.",
+        "pairs": [
+          [
+            "σ condition",
+            "WHERE"
+          ],
+          [
+            "∏ columns",
+            "SELECT DISTINCT columns"
+          ],
+          [
+            "ρ",
+            "AS"
+          ],
+          [
+            "∪",
+            "UNION"
+          ],
+          [
+            "−",
+            "EXCEPT"
+          ],
+          [
+            "⟕",
+            "LEFT JOIN"
+          ]
+        ],
+        "explanation": "Tableau algèbre ↔ SQL."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which SQL query is equivalent to ∏ title (σ rating='G' (film))?",
+        "choices": [
+          "SELECT rating FROM film WHERE title = 'G';",
+          "SELECT * FROM film WHERE rating = 'G';",
+          "SELECT DISTINCT title FROM film ORDER BY rating;",
+          "SELECT DISTINCT title FROM film WHERE rating = 'G';"
+        ],
+        "correct": 3,
+        "explanation": "σ → WHERE, ∏ → SELECT DISTINCT."
+      },
+      {
+        "type": "type_answer",
+        "prompt": "film has 10 rows and department 4 rows. How many rows does SELECT * FROM film, department; return?",
+        "accept": [
+          "40"
+        ],
+        "placeholder": "a number",
+        "explanation": "Produit cartésien : 10 × 4."
+      },
+      {
+        "type": "mcq",
+        "prompt": "(Bonus, beyond the slides) What does SELECT COUNT(*), COUNT(dept_id) FROM employee; return when 1 of the 6 employees has a NULL dept_id?",
+        "choices": [
+          "5 and 5",
+          "1 and 6",
+          "6 and 5",
+          "6 and 6"
+        ],
+        "correct": 2,
+        "explanation": "COUNT(col) ignore les NULL, COUNT(*) compte les lignes."
+      },
+      {
+        "type": "mcq",
+        "prompt": "(Bonus) Salaries 4500, 3500, 6000, 3500, 5200, 4000. What does SELECT AVG(salary) FROM employee; return?",
+        "choices": [
+          "4450",
+          "26700",
+          "4000",
+          "4500"
+        ],
+        "correct": 0,
+        "explanation": "26700 / 6 = 4450."
+      },
+      {
+        "type": "mcq",
+        "prompt": "(Bonus) Which clause filters GROUPS after GROUP BY?",
+        "choices": [
+          "DISTINCT",
+          "HAVING",
+          "ORDER BY",
+          "WHERE"
+        ],
+        "correct": 1,
+        "explanation": "WHERE filtre les lignes avant le regroupement."
+      },
+      {
+        "type": "mcq",
+        "prompt": "(Bonus) Mei has no department. Which query still lists Mei with a NULL department name?",
+        "choices": [
+          "SELECT emp_name, dept_name FROM employee, department;",
+          "SELECT emp_name FROM employee WHERE dept_id = NULL;",
+          "SELECT e.emp_name, d.dept_name FROM employee e LEFT JOIN department d ON e.dept_id = d.dept_id;",
+          "SELECT e.emp_name, d.dept_name FROM employee e JOIN department d ON e.dept_id = d.dept_id;"
+        ],
+        "correct": 2,
+        "explanation": "LEFT JOIN = ⟕ : toutes les lignes de gauche."
+      },
+      {
+        "type": "order_steps",
+        "prompt": "Order the clauses of a full SELECT as they are written.",
+        "steps": [
+          "SELECT",
+          "FROM",
+          "WHERE",
+          "GROUP BY",
+          "HAVING",
+          "ORDER BY"
+        ],
+        "explanation": "GROUP BY et HAVING sont du bonus ; ORDER BY reste dernier."
+      }
+    ],
+    "flashcards": [
+      {
+        "front": "Méthode énoncé → requête",
+        "back": "1 colonnes (SELECT) 2 table (FROM) 3 lignes (WHERE) 4 doublons (DISTINCT) 5 tri (ORDER BY) ; finir par ;"
+      },
+      {
+        "front": "contient / commence / finit",
+        "back": "'%X%' / 'X%' / '%X' ; 2e lettre C : '_C%' ; 4 caractères : '____'."
+      },
+      {
+        "front": "Pièges WHERE",
+        "back": "textes entre apostrophes ; BETWEEN inclusif ; AND avant OR ; IS NULL ; <> a OR <> b toujours vrai."
+      },
+      {
+        "front": "Rejets d'INSERT",
+        "back": "PK dupliquée ; NOT NULL manquant ; FK vers une valeur inexistante ; UNIQUE dupliqué ; CHECK faux."
+      },
+      {
+        "front": "Algèbre ↔ SQL",
+        "back": "σ WHERE ; ∏ SELECT DISTINCT ; ρ AS ; ∪ UNION ; ∩ INTERSECT ; − EXCEPT ; × FROM R, S ; ⋈ JOIN ; ⟕ LEFT JOIN ; 𝒢 SUM/COUNT…"
+      },
+      {
+        "front": "Agrégats (bonus)",
+        "back": "COUNT(*) compte les lignes, COUNT(col) ignore NULL ; GROUP BY regroupe ; HAVING filtre les groupes."
+      }
+    ],
+    "lesson": "# Database Design — SQL : révision exam (requêtes)\n\nFiche de révision pour l'**exam sur les requêtes SQL**. Elle reprend **tout\nle SQL du cours** : **Lectures 17-18** (Week 11 : DDL, constraints, INSERT,\nUPDATE, DELETE) et **Lecture 19** (Week 12 : SELECT, WHERE, LIKE, ORDER BY).\nElle ajoute le lien avec l'**algèbre relationnelle** (Weeks 9-10) et une\nméthode pour **traduire un énoncé en requête**. Tous les résultats ci-dessous\nont été **vérifiés en exécutant les requêtes**.\n\n> **En bref.** `SELECT [DISTINCT] colonnes FROM table [WHERE condition]\n> [ORDER BY colonne [DESC]];`. On **écrit** dans cet ordre ; le SGBD\n> **exécute** FROM → WHERE → SELECT → ORDER BY. **WHERE** : `= <> > < >= <=`,\n> `BETWEEN a AND b` (**inclusif**), `IN (…)`, `LIKE` (`%` = 0..n caractères,\n> `_` = 1), `IS NULL`, `AND` (**prioritaire**), `OR`, `NOT`. Les **textes**\n> sont **entre apostrophes**. **UPDATE / DELETE sans WHERE** = **toute** la\n> table.\n\n---\n\n## 1. Les tables d'entraînement\n\nUne mini-table **film** inspirée de **sakila** (la base des slides), et les\ntables **department / employee** de l'« ACTIVITY » de la Lecture 18 (une\ncolonne **address** a été ajoutée, comme dans l'exemple DISTINCT de la\nLecture 19).\n\n```diagram\n{\n  \"title\": \"film (10 lignes) : la table de travail pour les exemples et les exercices.\",\n  \"nodes\": [\n    { \"id\": \"f\", \"x\": 300, \"y\": 30, \"shape\": \"table\", \"size\": 11, \"label\": \"film\", \"rows\": [[\"film_id\",\"title\",\"rating\",\"rental_rate\",\"length\",\"replacement_cost\"],[\"1\",\"ACADEMY DINOSAUR\",\"PG\",\"0.99\",\"86\",\"20.99\"],[\"2\",\"ACE GOLDFINGER\",\"G\",\"4.99\",\"48\",\"12.99\"],[\"3\",\"ADAPTATION HOLES\",\"NC-17\",\"2.99\",\"50\",\"18.99\"],[\"4\",\"BEAST HUNCHBACK\",\"R\",\"4.99\",\"89\",\"22.99\"],[\"5\",\"CHAMBER ITALIAN\",\"NC-17\",\"4.99\",\"117\",\"14.99\"],[\"6\",\"GOLD RIVER\",\"R\",\"4.99\",\"154\",\"21.99\"],[\"7\",\"JUMANJI BLADE\",\"G\",\"2.99\",\"121\",\"13.99\"],[\"8\",\"RIVER OUTLAW\",\"PG-13\",\"0.99\",\"149\",\"29.99\"],[\"9\",\"BREAKFAST GOLDFINGER\",\"G\",\"4.99\",\"123\",\"18.99\"],[\"10\",\"ROCKY WAR\",\"PG-13\",\"4.99\",\"145\",\"17.99\"]], \"cols\": [55,160,55,80,55,120] }\n  ],\n  \"edges\": []\n}\n```\n\n```diagram\n{\n  \"title\": \"department et employee. Mei (E04) n'a PAS de département (NULL) ; Sales (4) n'a aucun employé.\",\n  \"nodes\": [\n    { \"id\": \"d\", \"x\": 110, \"y\": 30, \"shape\": \"table\", \"size\": 11, \"label\": \"department\", \"rows\": [[\"dept_id\",\"dept_name\"],[\"1\",\"IT\"],[\"2\",\"HR\"],[\"3\",\"Finance\"],[\"4\",\"Sales\"]], \"mark\": [4], \"cols\": [60,80] },\n    { \"id\": \"e\", \"x\": 450, \"y\": 30, \"shape\": \"table\", \"size\": 11, \"label\": \"employee\", \"rows\": [[\"emp_id\",\"emp_name\",\"address\",\"salary\",\"dept_id\"],[\"E01\",\"Ali\",\"CHERAS\",\"4500\",\"1\"],[\"E02\",\"Siti\",\"BANGI\",\"3500\",\"2\"],[\"E03\",\"Ravi\",\"BANGI\",\"6000\",\"1\"],[\"E04\",\"Mei\",\"AMPANG\",\"3500\",\"NULL\"],[\"E05\",\"John\",\"KAJANG\",\"5200\",\"3\"],[\"E06\",\"Nora\",\"BANGI\",\"4000\",\"2\"]], \"mark\": [4], \"cols\": [55,75,75,55,60] }\n  ],\n  \"edges\": [ { \"from\": \"e\", \"to\": \"d\", \"label\": \"dept_id (FK)\" } ]\n}\n```\n\n## 2. Méthode : de l'énoncé à la requête\n\n```flowchart\n{\n  \"title\": \"5 questions à se poser, dans l'ordre où on écrit la requête.\",\n  \"nodes\": [\n    { \"id\": \"s\", \"kind\": \"start\", \"label\": \"Énoncé\" },\n    { \"id\": \"a\", \"kind\": \"process\", \"label\": \"1. Quelles COLONNES afficher ?\\n→ SELECT col1, col2  (« all details » → *)\" },\n    { \"id\": \"b\", \"kind\": \"process\", \"label\": \"2. Dans quelle TABLE ?\\n→ FROM table\" },\n    { \"id\": \"c\", \"kind\": \"process\", \"label\": \"3. Quelles LIGNES ? (condition)\\n→ WHERE …\" },\n    { \"id\": \"d\", \"kind\": \"process\", \"label\": \"4. « different / unique » ?\\n→ SELECT DISTINCT\" },\n    { \"id\": \"e\", \"kind\": \"process\", \"label\": \"5. « sorted / order » ?\\n→ ORDER BY col [DESC]\" },\n    { \"id\": \"f\", \"kind\": \"end\", \"label\": \"Terminer par ;\" }\n  ],\n  \"edges\": [ { \"from\": \"s\", \"to\": \"a\" }, { \"from\": \"a\", \"to\": \"b\" }, { \"from\": \"b\", \"to\": \"c\" }, { \"from\": \"c\", \"to\": \"d\" }, { \"from\": \"d\", \"to\": \"e\" }, { \"from\": \"e\", \"to\": \"f\" } ]\n}\n```\n\n### Dictionnaire énoncé → SQL\n\n| L'énoncé dit… | On écrit |\n|---|---|\n| *display all details / all columns* | `SELECT *` |\n| *different / distinct / unique values* | `SELECT DISTINCT col` |\n| *annual salary* (salaire mensuel) | `salary * 12` (+ `AS annual_salary`) |\n| *named / labelled “new rate”* | `AS 'new rate'` |\n| *equal to / is* | `= 'texte'` ou `= 3000` |\n| *not / other than* | `<>` (ou `!=`), `NOT IN (…)` |\n| *more than / less than / at least / at most* | `>` / `<` / `>=` / `<=` |\n| *between X and Y* (bornes comprises) | `BETWEEN X AND Y` |\n| *either A, B or C / one of* | `IN ('A', 'B', 'C')` |\n| *starts with J* | `LIKE 'J%'` |\n| *ends with A* | `LIKE '%A'` |\n| *contains GOLD / has GOLD in it* | `LIKE '%GOLD%'` |\n| *second letter is C* | `LIKE '_C%'` |\n| *exactly 4 characters* | `LIKE '____'` |\n| *has no value / unknown / missing* | `IS NULL` |\n| *has a value* | `IS NOT NULL` |\n| *and* (les deux) / *or* (l'un des deux) | `AND` / `OR` (+ parenthèses !) |\n| *alphabetical / ascending / lowest first* | `ORDER BY col` (ASC par défaut) |\n| *reverse / descending / highest first* | `ORDER BY col DESC` |\n\n## 3. 20 requêtes corrigées (avec leur résultat)\n\n| # | Énoncé | Requête | Résultat sur les tables |\n|---|---|---|---|\n| 1 | toutes les classifications, **sans doublon** | `SELECT DISTINCT rating FROM film;` | PG, G, NC-17, R, PG-13 (**5** lignes) |\n| 2 | adresses distinctes des employés | `SELECT DISTINCT address FROM employee;` | CHERAS, BANGI, AMPANG, KAJANG |\n| 3 | films **PG, G ou PG-13** | `SELECT title FROM film WHERE rating IN ('PG', 'G', 'PG-13');` | 6 films : ACADEMY DINOSAUR, ACE GOLDFINGER, JUMANJI BLADE, RIVER OUTLAW, BREAKFAST GOLDFINGER, ROCKY WAR |\n| 4 | films **sauf G et PG** | `SELECT title FROM film WHERE rating NOT IN ('G', 'PG');` | 6 films (les NC-17, R, PG-13) |\n| 5 | rental rate **< 3.00** | `SELECT title, rental_rate FROM film WHERE rental_rate < 3.00;` | ACADEMY DINOSAUR 0.99, ADAPTATION HOLES 2.99, JUMANJI BLADE 2.99, RIVER OUTLAW 0.99 |\n| 6 | replacement cost **entre 10 et 20** | `SELECT title FROM film WHERE replacement_cost BETWEEN 10.00 AND 20.00;` | 6 films : ACE GOLDFINGER, ADAPTATION HOLES, CHAMBER ITALIAN, JUMANJI BLADE, BREAKFAST GOLDFINGER, ROCKY WAR |\n| 7 | **GOLD** dans le titre et **length < 100** | `SELECT title, length FROM film WHERE title LIKE '%GOLD%' AND length < 100;` | **ACE GOLDFINGER 48** (seul) |\n| 8 | titres qui **commencent par A** | `SELECT title FROM film WHERE title LIKE 'A%';` | ACADEMY DINOSAUR, ACE GOLDFINGER, ADAPTATION HOLES |\n| 9 | titres qui **finissent par R** | `SELECT title FROM film WHERE title LIKE '%R';` | ACADEMY DINOSAUR, ACE GOLDFINGER, GOLD RIVER, BREAKFAST GOLDFINGER, ROCKY WAR |\n| 10 | **2e lettre C** | `SELECT title FROM film WHERE title LIKE '_C%';` | ACADEMY DINOSAUR, ACE GOLDFINGER |\n| 11 | **3e lettre A** | `SELECT title FROM film WHERE title LIKE '__A%';` | ACADEMY DINOSAUR, ADAPTATION HOLES, BEAST HUNCHBACK, CHAMBER ITALIAN |\n| 12 | commence par R **et** rate 4.99 | `… WHERE title LIKE 'R%' AND rental_rate = 4.99;` | ROCKY WAR |\n| 13 | commence par R **ou** rate 0.99 | `… WHERE title LIKE 'R%' OR rental_rate = 0.99;` | ACADEMY DINOSAUR, RIVER OUTLAW, ROCKY WAR |\n| 14 | films **G ou PG** de **plus de 100 min** | `… WHERE (rating = 'G' OR rating = 'PG') AND length > 100;` | JUMANJI BLADE, BREAKFAST GOLDFINGER |\n| 15 | la même **sans parenthèses** (piège) | `… WHERE rating = 'G' OR rating = 'PG' AND length > 100;` | **+ ACE GOLDFINGER** (48 min !) : AND passe avant OR |\n| 16 | films **triés par durée** | `SELECT title, length FROM film ORDER BY length;` | ACE GOLDFINGER 48 … GOLD RIVER 154 |\n| 17 | employés du **plus payé au moins payé**, puis par nom | `SELECT emp_name, salary FROM employee ORDER BY salary DESC, emp_name;` | Ravi 6000, John 5200, Ali 4500, Nora 4000, **Mei 3500, Siti 3500** |\n| 18 | salaire **entre 3500 et 4500** | `SELECT emp_name FROM employee WHERE salary BETWEEN 3500 AND 4500;` | Ali, Siti, Mei, Nora (**bornes incluses**) |\n| 19 | employés **sans département** | `SELECT emp_name FROM employee WHERE dept_id IS NULL;` | Mei (avec `= NULL` : **aucune** ligne) |\n| 20 | **salaire annuel** des employés de BANGI | `SELECT emp_name, salary * 12 AS annual FROM employee WHERE address = 'BANGI';` | Siti 42000, Ravi 72000, Nora 48000 |\n\n**Calculs** : pour rental_rate = 0.99, `rental_rate + 10 * 12` = **120.99**\n(× d'abord) et `(rental_rate + 10) * 12` = **131.88**.\n\n## 4. DDL et DML en une page (Week 11)\n\n```sql\n-- Structure (DDL : auto-commit)\nCREATE DATABASE mydb;   USE mydb;\nCREATE TABLE department (\n  dept_id   int(3) PRIMARY KEY,\n  dept_name varchar(20) UNIQUE\n);\nCREATE TABLE employee (\n  emp_id    VARCHAR(5) PRIMARY KEY,\n  emp_name  VARCHAR(15) NOT NULL,\n  entrydate TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  salary    DECIMAL(7,0) DEFAULT 3500.00 CHECK (salary >= 0),\n  dept_id   int(3),\n  FOREIGN KEY (dept_id) REFERENCES department (dept_id)\n);\nCREATE TABLE staff AS SELECT emp_id, emp_name FROM employee;   -- copie\nDESC employee;                                     -- structure\nALTER TABLE staff RENAME TO team;                  -- renommer la table\nALTER TABLE team ADD email varchar(50);            -- ajouter une colonne\nALTER TABLE team ADD (city varchar(45), tel varchar(15));\nALTER TABLE team MODIFY email varchar(100) NOT NULL;   -- changer le type\nALTER TABLE team CHANGE email email_address varchar(100); -- renommer la colonne\nALTER TABLE team DROP COLUMN city;                 -- supprimer la colonne\nDROP TABLE team;                                   -- supprimer la table\n\n-- Données (DML)\nINSERT INTO department VALUES (1, 'IT');\nINSERT INTO employee (emp_id, emp_name, dept_id) VALUES ('E07', 'Ana', 1);\nUPDATE employee SET salary = 4800, dept_id = 2 WHERE emp_id = 'E07';\nDELETE FROM employee WHERE emp_id = 'E07';\nTRUNCATE TABLE employee;                           -- DDL : vide tout, pas de WHERE\n```\n\n| Question type | Réponse |\n|---|---|\n| Que vaut salary pour 'E07' juste après l'INSERT ? | **3500** (DEFAULT) ; entrydate = maintenant |\n| `INSERT INTO employee (emp_id) VALUES ('E08');` | **refusé** : emp_name est **NOT NULL** |\n| `INSERT … VALUES ('E09', 'Bo', NOW(), 4000, 9);` | **refusé** : dept_id 9 n'existe pas (**FOREIGN KEY**) |\n| `INSERT … VALUES ('E01', …)` alors que E01 existe | **refusé** : **PRIMARY KEY** dupliquée |\n| `INSERT INTO department VALUES (5, 'IT');` | **refusé** : dept_name est **UNIQUE** |\n| `UPDATE employee SET salary = 0;` | **toutes** les lignes passent à 0 (pas de WHERE) |\n| DELETE vs TRUNCATE vs DROP | lignes choisies (DML) / toutes les lignes, table vide (DDL) / la table disparaît (DDL) |\n\n## 5. Algèbre relationnelle ↔ SQL\n\n| Algèbre | SQL | Exemple |\n|---|---|---|\n| **σ<sub>cond</sub>(R)** | `SELECT * FROM R WHERE cond` | σ<sub>rating='G'</sub>(film) |\n| **∏<sub>a, b</sub>(R)** | `SELECT DISTINCT a, b FROM R` | ∏<sub>rating</sub>(film) : 5 lignes |\n| **∏<sub>a</sub>(σ<sub>c</sub>(R))** | `SELECT DISTINCT a FROM R WHERE c` | |\n| **ρ<sub>x</sub>(R)**, ρ<sub>new/old</sub> | `FROM R AS x`, `col AS new` | |\n| **R ∪ S** / **R ∩ S** / **R − S** | `UNION` / `INTERSECT` / `EXCEPT` | |\n| **R × S** | `SELECT * FROM R, S` (ou `CROSS JOIN`) | 10 × 4 = 40 lignes |\n| **R ⋈ S** | `NATURAL JOIN` ou `JOIN … ON R.a = S.a` | |\n| **R ⟕ S** / ⟖ / ⟗ | `LEFT JOIN` / `RIGHT JOIN` / `FULL OUTER JOIN` | |\n| **𝒢<sub>sum(a)</sub>(R)** | `SELECT SUM(a) FROM R` | |\n\n> **Différence majeure :** une relation de l'algèbre est un **ensemble**\n> (pas de doublons) ; un résultat SQL **garde les doublons** sauf avec\n> **DISTINCT**. ∏ correspond donc à **SELECT DISTINCT**.\n\n## 6. Pour aller plus loin (pas encore dans les slides SQL)\n\nCes notions prolongent les **aggregate functions 𝒢** et les **joins** de la\nWeek 10. Elles ne sont **pas encore** dans les Lectures 17-19, mais\ntombent souvent dans un exam de requêtes.\n\n| Requête | Résultat |\n|---|---|\n| `SELECT COUNT(*), COUNT(dept_id), SUM(salary), AVG(salary), MAX(salary), MIN(salary) FROM employee;` | 6, **5** (COUNT(col) ignore les NULL), 26700, 4450, 6000, 3500 |\n| `SELECT dept_id, COUNT(*) FROM employee GROUP BY dept_id;` | NULL → 1, 1 → 2, 2 → 2, 3 → 1 |\n| `SELECT dept_id, COUNT(*) FROM employee GROUP BY dept_id HAVING COUNT(*) >= 2;` | 1 → 2, 2 → 2 (**HAVING** filtre les **groupes**, WHERE les **lignes**) |\n| `SELECT e.emp_name, d.dept_name FROM employee e JOIN department d ON e.dept_id = d.dept_id;` | 5 lignes : **Mei disparaît** (pas de département) |\n| `SELECT e.emp_name, d.dept_name FROM employee e LEFT JOIN department d ON e.dept_id = d.dept_id;` | 6 lignes : **Mei, NULL** |\n| `SELECT emp_name FROM employee WHERE salary > (SELECT AVG(salary) FROM employee);` | Ali, Ravi, John (au-dessus de **4450**) |\n\nOrdre complet des clauses : **SELECT → FROM → WHERE → GROUP BY → HAVING →\nORDER BY**.\n\n---\n\n## Pièges d'exam (checklist)\n\n- [ ] `SELECT … FROM …` ; ORDER BY **en dernier** ; `;` à la fin.\n- [ ] **'Texte'** et **'dates'** entre apostrophes, **nombres** sans.\n- [ ] « contient » `'%X%'` ≠ « commence par » `'X%'` ≠ « finit par » `'%X'`.\n- [ ] `_` = **un** caractère exactement ; `%` = **zéro** ou plusieurs.\n- [ ] **BETWEEN inclusif**, petite borne d'abord.\n- [ ] **AND avant OR** → parenthèses autour des OR.\n- [ ] **IS NULL**, jamais `= NULL`.\n- [ ] **DISTINCT** pour « different / unique ».\n- [ ] `ORDER BY` : ASC par défaut, **DESC** après la colonne ; `ORDER BY 2`\n  = 2e colonne du SELECT.\n- [ ] `*` et `/` avant `+` et `−`.\n- [ ] UPDATE : `SET a = 1, b = 2` (**virgule**) ; **WHERE** sinon tout\n  change.\n- [ ] DELETE (DML, WHERE) / TRUNCATE (DDL, tout) / DROP (la table).\n- [ ] PK = NOT NULL + UNIQUE ; FK → la valeur doit **exister** dans la table\n  parent ; créer le **parent d'abord**.\n- [ ] MODIFY (type) / CHANGE (renommer) / RENAME TO (table) / DROP COLUMN.\n"
   },
   {
     "name": "Mid Term (W1–W7)",

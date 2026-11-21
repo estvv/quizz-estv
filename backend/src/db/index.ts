@@ -617,13 +617,13 @@ function toCategoryWithCount(row: any): CategoryWithCount {
   return { ...row, has_lesson: row.has_lesson === 1 };
 }
 
+// Natural order: numbers inside names compare by value, so "Week 2" comes
+// before "Week 10" (SQLite's NOCASE collation would put "Week 10" first).
+const nameCollator = new Intl.Collator('fr', { numeric: true, sensitivity: 'base' });
+
 export function getCategories(): CategoryWithCount[] {
-  const rows = db.prepare(`
-    SELECT ${CATEGORY_COLUMNS}
-    FROM categories c
-    ORDER BY c.name COLLATE NOCASE
-  `).all();
-  return rows.map(toCategoryWithCount);
+  const rows = db.prepare(`SELECT ${CATEGORY_COLUMNS} FROM categories c`).all() as { name: string }[];
+  return rows.sort((a, b) => nameCollator.compare(a.name, b.name)).map(toCategoryWithCount);
 }
 
 export function getCategoryById(id: number): CategoryWithCount | undefined {
