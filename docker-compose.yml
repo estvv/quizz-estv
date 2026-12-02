@@ -13,6 +13,7 @@ services:
     environment:
       - DB_PATH=/app/data/quizz.db
       - PORT=8080
+      - APP_COMMIT=${APP_COMMIT:-}
       - NODE_ENV=production
     restart: unless-stopped
     read_only: true
